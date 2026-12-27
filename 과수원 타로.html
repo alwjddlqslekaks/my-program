@@ -1,0 +1,1971 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>과수원과 함께하는 타로</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Serif KR & Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-deep: #0b0914;
+      --bg-velvet: #161224;
+      --gold-main: #d4af37;
+      --gold-light: #f3d98b;
+      --gold-dim: rgba(212, 175, 55, 0.32);
+    }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: var(--bg-deep);
+      color: #f4efe6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 20% 15%, rgba(88, 56, 130, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(45, 36, 92, 0.28) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, #161224 0%, #0b0914 100%);
+    }
+
+    .font-serif-kr {
+      font-family: 'Noto Serif KR', serif;
+    }
+
+    /* 은은한 별빛 배경 */
+    .stars-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(1.2px 1.2px at 12% 18%, rgba(243, 217, 139, 0.7), transparent),
+        radial-gradient(1px 1px at 28% 72%, rgba(255, 255, 255, 0.5), transparent),
+        radial-gradient(1.5px 1.5px at 46% 24%, rgba(243, 217, 139, 0.6), transparent),
+        radial-gradient(1px 1px at 67% 14%, rgba(255, 255, 255, 0.6), transparent),
+        radial-gradient(1.3px 1.3px at 84% 38%, rgba(243, 217, 139, 0.5), transparent),
+        radial-gradient(1px 1px at 74% 78%, rgba(255, 255, 255, 0.45), transparent),
+        radial-gradient(1.4px 1.4px at 18% 88%, rgba(243, 217, 139, 0.55), transparent),
+        radial-gradient(1px 1px at 54% 86%, rgba(255, 255, 255, 0.4), transparent);
+      animation: twinkle 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.45; }
+      100% { opacity: 0.95; }
+    }
+
+    /* 인트로 엠블럼 은은한 부유 효과 */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+    .float-slow {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    /* 인트로 시작 버튼 반짝임 */
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 24px rgba(212, 175, 55, 0.35), 0 10px 30px rgba(0, 0, 0, 0.4); }
+      50% { box-shadow: 0 0 38px rgba(243, 217, 139, 0.55), 0 12px 34px rgba(0, 0, 0, 0.45); }
+    }
+    .btn-start-glow {
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+
+    /* 클래식 타로 이중 테두리 */
+    .tarot-frame {
+      position: relative;
+      border: 1px solid var(--gold-dim);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 0 24px rgba(212, 175, 55, 0.04);
+      background: linear-gradient(160deg, rgba(28, 22, 46, 0.88), rgba(14, 11, 24, 0.94));
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tarot-frame::before {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      border-radius: inherit;
+      pointer-events: none;
+      transition: border-color 0.28s ease;
+    }
+
+    .tarot-frame:hover {
+      border-color: var(--gold-light);
+      transform: translateY(-4px);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), 0 0 20px rgba(212, 175, 55, 0.18);
+    }
+
+    .tarot-frame:hover::before {
+      border-color: rgba(243, 217, 139, 0.45);
+    }
+
+    /* 입력 완료된 타로 카드 스타일 */
+    .tarot-card-filled {
+      border-color: var(--gold-main);
+      background: linear-gradient(165deg, rgba(46, 35, 72, 0.95), rgba(20, 15, 35, 0.98));
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.25), inset 0 0 20px rgba(243, 217, 139, 0.08);
+    }
+
+    .tarot-card-filled::before {
+      border-color: rgba(243, 217, 139, 0.52);
+    }
+
+    /* 빈 카드 뒷면 패턴 */
+    .card-back-pattern {
+      background-image: 
+        repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.05) 0, rgba(212, 175, 55, 0.05) 1px, transparent 0, transparent 10px),
+        repeating-linear-gradient(-45deg, rgba(212, 175, 55, 0.05) 0, rgba(212, 175, 55, 0.05) 1px, transparent 0, transparent 10px);
+    }
+
+    /* 화면 전환 페이드인 */
+    .fade-in {
+      animation: fadeInUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 모달 팝업 애니메이션 */
+    .modal-pop {
+      animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: scale(0.94) translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    /* 골드 텍스트 그라데이션 */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #f7e4a6 0%, #d4af37 50%, #f3d98b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* 숫자/아르카나 버튼 활성 상태 */
+    .choice-btn {
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      background: rgba(22, 18, 36, 0.8);
+      color: #e8e0d0;
+      transition: all 0.18s ease;
+    }
+    .choice-btn:hover {
+      border-color: rgba(243, 217, 139, 0.65);
+      background: rgba(45, 34, 70, 0.9);
+    }
+    .choice-btn.active {
+      border-color: #f3d98b;
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.28), rgba(140, 108, 28, 0.38));
+      color: #fff8e1;
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.35);
+      font-weight: 700;
+    }
+
+    /* 양자택일 스프레드 반응형 위치 미세 조정 */
+    .choice-spread-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(56px, 118px));
+      grid-template-rows: auto auto auto;
+      gap: 0.75rem 0.5rem;
+      justify-content: center;
+      align-items: center;
+    }
+
+    @media (min-width: 640px) {
+      .choice-spread-grid {
+        gap: 1rem 1rem;
+      }
+    }
+
+    /* 연애운 5장 십자가 스프레드 그리드 */
+    .love5-spread-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(84px, 136px));
+      grid-template-rows: auto auto auto;
+      gap: 0.9rem;
+      justify-content: center;
+      align-items: center;
+    }
+
+    @media (min-width: 640px) {
+      .love5-spread-grid {
+        gap: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body class="relative antialiased selection:bg-amber-400/30 selection:text-amber-100">
+  <!-- 배경 별빛 -->
+  <div class="stars-bg"></div>
+
+  <!-- 메인 컨테이너 -->
+  <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 min-h-screen flex flex-col">
+
+    <!-- 화면 0: 인트로 (과수원과 함께하는 타로 시작하기) -->
+    <section id="screen-intro" class="flex-1 flex items-center justify-center fade-in py-6">
+      <div class="relative w-full max-w-xl rounded-[2rem] border border-amber-400/35 bg-gradient-to-b from-[#1e1733]/90 via-[#140f24]/92 to-[#0e0a1a]/95 px-6 sm:px-12 py-12 sm:py-16 text-center shadow-[0_20px_60px_rgba(0,0,0,0.6),inset_0_0_40px_rgba(212,175,55,0.06)]">
+        <!-- 이중 금색 내부 테두리 -->
+        <div class="pointer-events-none absolute inset-2.5 rounded-[1.5rem] border border-amber-400/20"></div>
+        <div class="pointer-events-none absolute top-5 left-6 text-amber-300/45 text-xs">✦</div>
+        <div class="pointer-events-none absolute top-5 right-6 text-amber-300/45 text-xs">✦</div>
+        <div class="pointer-events-none absolute bottom-5 left-6 text-amber-300/45 text-xs">✦</div>
+        <div class="pointer-events-none absolute bottom-5 right-6 text-amber-300/45 text-xs">✦</div>
+
+        <!-- 상단 영문 장식 -->
+        <div class="inline-flex items-center gap-2.5 text-amber-300/80 text-[11px] sm:text-xs tracking-[0.32em] uppercase mb-7">
+          <span>☾</span>
+          <span>Orchard Tarot</span>
+          <span>☽</span>
+        </div>
+
+        <!-- 중앙 과수원 엠블럼 -->
+        <div class="float-slow mx-auto mb-7 w-28 h-28 sm:w-32 sm:h-32 rounded-full border border-amber-400/45 bg-gradient-to-b from-amber-400/15 via-purple-500/10 to-transparent flex items-center justify-center shadow-[0_0_35px_rgba(212,175,55,0.18)]">
+          <div class="w-22 h-22 sm:w-24 sm:h-24 rounded-full border border-amber-300/25 flex flex-col items-center justify-center bg-[#140f24]/60 px-3 py-3">
+            <span class="text-4xl sm:text-5xl leading-none drop-shadow-[0_0_12px_rgba(243,217,139,0.4)]">🍎</span>
+            <span class="text-[10px] tracking-[0.2em] text-amber-200/80 mt-1">✦ ✧ ✦</span>
+          </div>
+        </div>
+
+        <!-- 메인 타이틀 -->
+        <h1 class="font-serif-kr text-3xl sm:text-4xl md:text-[2.6rem] font-bold text-gold-gradient leading-snug tracking-tight mb-4">
+          과수원과 함께하는<br class="sm:hidden"> 타로
+        </h1>
+
+        <div class="flex items-center justify-center gap-3 mb-5">
+          <span class="h-px w-10 sm:w-16 bg-gradient-to-r from-transparent to-amber-400/60"></span>
+          <span class="text-amber-300/90 text-sm">✧</span>
+          <span class="h-px w-10 sm:w-16 bg-gradient-to-l from-transparent to-amber-400/60"></span>
+        </div>
+
+        <p class="text-stone-300 text-sm sm:text-base font-light leading-relaxed mb-10 max-w-sm mx-auto">
+          고요한 밤 과수원 아래,<br>
+          마음이 이끄는 카드를 펼쳐 오늘의 이야기를 만나보세요.
+        </p>
+
+        <!-- 시작하기 버튼 -->
+        <button
+          id="btn-start-tarot"
+          type="button"
+          class="btn-start-glow inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-10 py-4 rounded-2xl bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-[#140e24] font-serif-kr font-bold text-base sm:text-lg hover:brightness-110 hover:scale-[1.02] active:scale-[0.98] transition cursor-pointer"
+        >
+          <span>✦</span>
+          <span>타로 시작하기</span>
+          <span>✦</span>
+        </button>
+
+        <p class="mt-6 text-[11px] text-amber-200/50 tracking-widest">
+          78장의 아르카나 · 5가지 스프레드
+        </p>
+      </div>
+    </section>
+
+    <!-- 상단 공통 장식 (스프레드 선택 화면에서 표시) -->
+    <header id="screen-select-header" class="hidden text-center mb-10 sm:mb-12 fade-in">
+      <div class="flex justify-center mb-4">
+        <button
+          id="btn-go-intro"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-amber-400/25 bg-[#1a142a]/80 text-amber-200/80 hover:text-amber-100 hover:border-amber-300/50 text-xs transition cursor-pointer"
+        >
+          <span>←</span>
+          <span>처음으로</span>
+        </button>
+      </div>
+      <div class="inline-flex items-center gap-3 text-amber-300/80 text-sm tracking-[0.35em] mb-3">
+        <span>✦</span>
+        <span>☾</span>
+        <span>TAROT READING</span>
+        <span>☽</span>
+        <span>✦</span>
+      </div>
+      <h1 class="font-serif-kr text-3xl sm:text-5xl font-bold text-gold-gradient tracking-tight mb-4">
+        신비의 타로 리딩
+      </h1>
+      <div class="flex items-center justify-center gap-4 mb-5">
+        <span class="h-px w-12 sm:w-20 bg-gradient-to-r from-transparent to-amber-400/60"></span>
+        <span class="text-amber-300/90 text-base">✧</span>
+        <span class="h-px w-12 sm:w-20 bg-gradient-to-l from-transparent to-amber-400/60"></span>
+      </div>
+      <p class="text-stone-300 text-base sm:text-lg font-light">
+        어떤 리딩을 보시겠어요?
+      </p>
+    </header>
+
+    <!-- 화면 1: 스프레드 선택 -->
+    <section id="screen-select" class="hidden fade-in flex-1">
+      <div id="spread-buttons" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 max-w-4xl mx-auto">
+        <!-- JS로 5개 스프레드 버튼 렌더링 -->
+      </div>
+    </section>
+
+    <!-- 화면 2: 스프레드 배열 및 카드 입력 -->
+    <section id="screen-spread" class="hidden flex-1 flex-col">
+      <!-- 상단 네비게이션 -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-amber-400/20 mb-8">
+        <div class="flex items-center gap-2 self-start">
+          <button 
+            id="btn-back"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-amber-400/35 bg-[#1b152c]/90 text-amber-200 hover:bg-amber-400/15 hover:border-amber-300 transition text-sm font-medium cursor-pointer"
+          >
+            <span>←</span>
+            <span>다른 스프레드 고르기</span>
+          </button>
+          <button 
+            id="btn-reset-spread"
+            type="button"
+            class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-rose-400/30 bg-rose-500/10 text-rose-200 hover:bg-rose-500/20 transition text-sm font-medium cursor-pointer"
+          >
+            <span>↻</span>
+            <span>초기화</span>
+          </button>
+        </div>
+
+        <div class="sm:text-right">
+          <div class="text-xs tracking-[0.2em] text-amber-300/75 uppercase mb-1">Selected Spread</div>
+          <h2 id="spread-title" class="font-serif-kr text-2xl sm:text-3xl font-bold text-gold-gradient"></h2>
+        </div>
+      </div>
+
+      <!-- 스프레드 한줄 설명 -->
+      <p id="spread-desc" class="text-center text-stone-300 text-sm sm:text-base mb-8 max-w-xl mx-auto"></p>
+
+      <!-- 카드 배열 영역 (스프레드 모양에 맞게 동적 배치) -->
+      <div class="relative rounded-3xl border border-amber-400/20 bg-[#120e20]/70 backdrop-blur-sm px-3 sm:px-8 py-10 sm:py-12 mb-8 shadow-2xl">
+        <div class="absolute top-3 left-4 text-amber-300/40 text-xs">✦</div>
+        <div class="absolute top-3 right-4 text-amber-300/40 text-xs">✦</div>
+        <div class="absolute bottom-3 left-4 text-amber-300/40 text-xs">✦</div>
+        <div class="absolute bottom-3 right-4 text-amber-300/40 text-xs">✦</div>
+
+        <div id="spread-board" class="flex items-center justify-center min-h-[220px]">
+          <!-- JS로 정확한 배열 렌더링 -->
+        </div>
+
+        <p class="text-center text-xs sm:text-sm text-amber-200/70 mt-8">
+          각 카드를 눌러 아르카나와 숫자를 입력해 주세요
+        </p>
+      </div>
+
+      <!-- 하단 리딩법 / 가이드 패널 -->
+      <div class="rounded-2xl border border-amber-400/20 bg-[#161126]/80 p-5 sm:p-6 mb-6">
+        <div class="flex items-center justify-between gap-3 mb-4 pb-3 border-b border-amber-400/15">
+          <h3 class="font-serif-kr text-lg font-semibold text-amber-200 flex items-center gap-2">
+            <span>☾</span>
+            <span>리딩법 안내</span>
+          </h3>
+          <span id="progress-badge" class="text-xs px-3 py-1 rounded-full border border-amber-400/30 bg-amber-400/10 text-amber-200">
+            0 / 0 입력됨
+          </span>
+        </div>
+        <ul id="spread-legend" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-stone-300">
+          <!-- JS로 카드 번호별 의미 렌더링 -->
+        </ul>
+      </div>
+
+      <!-- 분석하기 버튼 영역 -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl border border-amber-400/30 bg-[#151024]/85 px-5 py-4 shadow-lg">
+        <div id="completion-status" class="text-sm text-stone-300 flex items-center gap-2">
+          <span>✧</span>
+          <span>카드를 1장 이상 입력하면 분석할 수 있습니다.</span>
+        </div>
+        <button 
+          id="btn-analyze"
+          type="button"
+          disabled
+          class="w-full sm:w-auto px-6 py-3 rounded-xl text-sm font-bold border border-amber-400/25 bg-amber-400/10 text-amber-200/40 cursor-not-allowed transition"
+        >
+          선택한 카드 분석하기
+        </button>
+      </div>
+
+      <!-- 분석 결과 섹션 -->
+      <div id="analysis-section" class="hidden mt-10 space-y-8 fade-in">
+        <div class="text-center">
+          <div class="text-xs tracking-[0.28em] text-amber-300/80 uppercase mb-1.5">Tarot Guidebook Analysis</div>
+          <h3 class="font-serif-kr text-2xl sm:text-3xl font-bold text-gold-gradient">타로 리딩 분석 결과</h3>
+          <div class="flex items-center justify-center gap-3 mt-3">
+            <span class="h-px w-12 bg-gradient-to-r from-transparent to-amber-400/50"></span>
+            <span class="text-amber-300/80 text-xs">✦</span>
+            <span class="h-px w-12 bg-gradient-to-l from-transparent to-amber-400/50"></span>
+          </div>
+        </div>
+
+        <!-- 질문 입력 + 제미나이 AI 리딩 카드 -->
+        <div class="rounded-3xl border border-amber-400/40 bg-gradient-to-br from-[#1d1633]/95 via-[#151028]/95 to-[#120d22]/95 p-5 sm:p-7 shadow-[0_0_35px_rgba(212,175,55,0.12)]">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <h4 class="font-serif-kr text-lg sm:text-xl font-bold text-amber-100 flex items-center gap-2">
+              <span>✨</span>
+              <span>제미나이 AI 자연어 종합 리딩</span>
+            </h4>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="ai-key-status" class="text-[11px] px-2.5 py-1 rounded-full border border-amber-400/25 bg-amber-400/10 text-amber-200/85">
+                API 키: 자동/미설정
+              </span>
+              <button
+                id="btn-toggle-key-panel"
+                type="button"
+                class="text-xs px-3 py-1 rounded-lg border border-amber-400/35 bg-[#1b152c] text-amber-200 hover:bg-amber-400/15 transition cursor-pointer"
+              >
+                🔑 API 키 설정
+              </button>
+            </div>
+          </div>
+
+          <!-- 선택형 API 키 설정 패널 -->
+          <div id="ai-key-panel" class="hidden mb-4 rounded-2xl border border-amber-400/25 bg-[#0f0b1c]/90 p-4">
+            <label for="gemini-api-key-input" class="block text-xs text-amber-200 font-medium mb-1.5">
+              Gemini API 키 (선택 · 브라우저 localStorage에만 저장)
+            </label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input
+                id="gemini-api-key-input"
+                type="password"
+                autocomplete="off"
+                placeholder="AIza... (비워두면 런타임 주입 키 사용 또는 로컬 풀이 전환)"
+                class="flex-1 rounded-xl border border-amber-400/30 bg-[#161126] px-3.5 py-2.5 text-xs sm:text-sm text-amber-50 placeholder:text-stone-500 focus:outline-none focus:border-amber-300"
+              />
+              <button
+                id="btn-save-api-key"
+                type="button"
+                class="px-4 py-2.5 rounded-xl bg-amber-400/20 border border-amber-300/50 text-amber-100 hover:bg-amber-400/30 text-xs sm:text-sm font-semibold transition cursor-pointer"
+              >
+                저장
+              </button>
+              <button
+                id="btn-clear-api-key"
+                type="button"
+                class="px-4 py-2.5 rounded-xl border border-rose-400/35 bg-rose-500/10 text-rose-200 hover:bg-rose-500/20 text-xs sm:text-sm font-medium transition cursor-pointer"
+              >
+                삭제
+              </button>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label for="user-question" class="block text-xs sm:text-sm text-stone-300 mb-2">
+              질문이나 고민 (선택 사항)
+            </label>
+            <input
+              id="user-question"
+              type="text"
+              placeholder="예: 이번 시험 결과는 어떨까? / 그 사람과 잘 될 수 있을까?"
+              class="w-full rounded-xl border border-amber-400/30 bg-[#0f0b1c]/90 px-4 py-3 text-sm text-amber-50 placeholder:text-stone-500 focus:outline-none focus:border-amber-300 transition"
+            />
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <button
+              id="btn-ai-reading"
+              type="button"
+              class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-[#140e24] font-bold text-sm hover:brightness-110 shadow-[0_0_24px_rgba(212,175,55,0.35)] transition cursor-pointer inline-flex items-center justify-center gap-2"
+            >
+              <span>✨</span>
+              <span>자연스럽게 풀어보기</span>
+            </button>
+            <button
+              id="btn-local-reading"
+              type="button"
+              class="w-full sm:w-auto px-5 py-3.5 rounded-xl border border-amber-400/35 bg-[#1b152c] text-amber-200 hover:bg-amber-400/15 font-semibold text-sm transition cursor-pointer inline-flex items-center justify-center gap-2"
+            >
+              <span>🕯️</span>
+              <span>로컬 자연어 풀이로 보기</span>
+            </button>
+          </div>
+
+          <!-- 로딩 상태 -->
+          <div id="ai-loading" class="hidden mt-5 rounded-2xl border border-amber-400/20 bg-[#100c1e]/80 p-6 text-center">
+            <div class="inline-block w-8 h-8 border-2 border-amber-300/30 border-t-amber-300 rounded-full animate-spin mb-3"></div>
+            <p class="text-sm text-amber-200 font-medium">타로 마스터 제미나이가 카드의 흐름을 읽고 있습니다...</p>
+            <p class="text-xs text-stone-400 mt-1">정방향·역방향 에너지와 가이드북 원문을 종합하는 중이에요.</p>
+          </div>
+
+          <!-- 에러 메시지 -->
+          <div id="ai-error" class="hidden mt-5 rounded-2xl border border-rose-400/40 bg-rose-500/10 p-4 text-sm text-rose-200 space-y-2">
+            <div id="ai-error-title" class="font-semibold text-rose-100">AI 리딩 호출에 문제가 생겼어요.</div>
+            <div id="ai-error-detail" class="text-xs text-rose-200/90 leading-relaxed"></div>
+          </div>
+
+          <!-- AI 결과 출력 -->
+          <div id="ai-result" class="hidden mt-5 rounded-2xl border border-amber-400/30 bg-[#100c1e]/90 p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-amber-400/15">
+              <span id="ai-result-badge" class="text-xs font-semibold tracking-wider text-amber-300">✦ TAROT MASTER READING</span>
+              <span id="ai-result-engine" class="text-[11px] text-stone-400">Gemini 3 Flash</span>
+            </div>
+            <div id="ai-result-text" class="text-sm sm:text-base text-stone-200 leading-relaxed whitespace-pre-wrap"></div>
+          </div>
+        </div>
+
+        <!-- 가이드북 원문 카드 분석 리스트 -->
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <span class="text-amber-300">📖</span>
+            <h4 class="font-serif-kr text-lg sm:text-xl font-bold text-amber-100">가이드북 원문 분석</h4>
+          </div>
+          <div id="guidebook-results" class="grid grid-cols-1 gap-4 sm:gap-5">
+            <!-- JS로 카드별 원문 분석 렌더링 -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="mt-auto pt-10 text-center text-xs text-stone-500 tracking-wider">
+      ✦ ORCHARD TAROT READING ✦
+    </footer>
+  </main>
+
+  <!-- 카드 입력 모달 팝업 -->
+  <div id="card-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="modal-pop relative w-full max-w-lg rounded-3xl border border-amber-400/45 bg-gradient-to-b from-[#1c1630] to-[#110d1f] shadow-[0_0_50px_rgba(0,0,0,0.75)] p-5 sm:p-7 max-h-[92vh] overflow-y-auto">
+      <!-- 닫기 버튼 -->
+      <button 
+        id="modal-close"
+        type="button"
+        aria-label="닫기"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full border border-amber-400/30 text-amber-200 hover:bg-amber-400/15 flex items-center justify-center cursor-pointer transition"
+      >
+        ✕
+      </button>
+
+      <!-- 모달 헤더 -->
+      <div class="text-center mb-5 pr-6">
+        <div class="text-xs tracking-[0.22em] text-amber-300/75 mb-1">CARD INPUT</div>
+        <h3 id="modal-title" class="font-serif-kr text-2xl font-bold text-gold-gradient"></h3>
+        <p id="modal-subtitle" class="text-xs sm:text-sm text-stone-300 mt-1"></p>
+      </div>
+
+      <!-- 실시간 선택 미리보기 -->
+      <div class="rounded-2xl border border-amber-400/35 bg-[#120e1e]/90 px-4 py-3.5 mb-6 flex items-center justify-center gap-4">
+        <span id="preview-emoji" class="text-3xl transition-transform duration-300">✨</span>
+        <div class="text-left">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="preview-suit" class="font-serif-kr text-base font-semibold text-amber-200">메이저</span>
+            <span id="preview-direction-badge" class="text-[11px] px-2 py-0.5 rounded-full border border-emerald-400/40 bg-emerald-500/15 text-emerald-200 font-medium">정방향 ↑</span>
+          </div>
+          <div id="preview-card-name" class="text-sm text-amber-100 font-bold mt-0.5">메이저 0. 바보</div>
+          <div class="text-xs text-stone-400 mt-0.5">
+            입력값: <span id="preview-number" class="text-amber-300 font-bold text-xs">00</span>
+            <span id="preview-number-plain" class="text-stone-400 ml-1">(0)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 입력 1: 메이저 / 슈트 선택 -->
+      <div class="mb-5">
+        <label class="block text-sm font-medium text-amber-200 mb-2.5 flex items-center gap-2">
+          <span>1. 아르카나 · 슈트 선택</span>
+        </label>
+        <div id="suit-buttons" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+      </div>
+
+      <!-- 입력 2: 정방향 / 역방향 선택 -->
+      <div class="mb-5">
+        <label class="block text-sm font-medium text-amber-200 mb-2.5">
+          2. 카드 방향 선택
+        </label>
+        <div id="direction-buttons" class="grid grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <!-- 입력 3: 숫자 및 코트 카드 선택 -->
+      <div class="mb-6 space-y-3.5">
+        <label class="block text-sm font-medium text-amber-200">
+          3. 숫자 및 코트 카드 입력
+        </label>
+
+        <div class="rounded-2xl border border-amber-400/20 bg-[#151126]/70 p-3.5">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs text-stone-300 font-medium">십의 자리 · 코트 카드</span>
+            <span class="text-[11px] text-amber-300/80">기본값: 0</span>
+          </div>
+          <div id="tens-buttons" class="grid grid-cols-3 gap-2 mb-2"></div>
+          <div id="court-buttons" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+        </div>
+
+        <div id="ones-section" class="rounded-2xl border border-amber-400/20 bg-[#151126]/70 p-3.5 transition-opacity duration-200">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs text-stone-300 font-medium">일의 자리수</span>
+            <span id="ones-hint" class="text-[11px] text-stone-400">0 ~ 9 선택</span>
+          </div>
+          <div id="ones-buttons" class="grid grid-cols-5 gap-2"></div>
+        </div>
+      </div>
+
+      <!-- 모달 하단 액션 버튼 -->
+      <div class="flex items-center gap-2.5 pt-2">
+        <button 
+          id="btn-clear-card"
+          type="button"
+          class="px-4 py-3 rounded-xl border border-rose-400/35 bg-rose-500/10 text-rose-200 hover:bg-rose-500/20 text-sm font-medium transition cursor-pointer"
+        >
+          초기화
+        </button>
+        <button 
+          id="btn-cancel-card"
+          type="button"
+          class="flex-1 px-4 py-3 rounded-xl border border-amber-400/25 bg-[#19142b] text-stone-200 hover:bg-white/5 text-sm font-medium transition cursor-pointer"
+        >
+          취소
+        </button>
+        <button 
+          id="btn-save-card"
+          type="button"
+          class="flex-[1.4] px-5 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 text-[#140e24] font-bold text-sm hover:brightness-110 shadow-[0_0_20px_rgba(212,175,55,0.35)] transition cursor-pointer"
+        >
+          저장하기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==============================
+    // 0. 라이프 그래피 타로 가이드북 전체 78장 데이터베이스 (TAROT_DB)
+    // ==============================
+    const TAROT_DB = {
+      major: {
+        '0': {
+          name: '바보 (A0)',
+          keyword: '새로운 시작, 무경험, 순수함, 모험',
+          revKeyword: '어리석음, 경솔함, 현실 도피',
+          desc: '바보 카드는 순수하고 자유로운 에너지를 상징하며, 새로운 시작과 모험을 의미합니다. 예상 없이 상황에 임하고 무경험한 상태에서도 긍정적인 결과를 가져올 수 있는 가능성이 있습니다.',
+          love: '순수한 사랑의 시작, 어리석은 행동과 새로운 경험을 통해 성장',
+          money: '경제적 도전, 현실적 판단과 새로운 아이디어로 성공',
+          health: '건강한 습관의 시작, 새로운 운동과 영양소 섭취',
+          career: '새로운 직장이나 프로젝트 기회, 자기 표현과 도전적인 목표'
+        },
+        '1': {
+          name: '마법사 (A1)',
+          keyword: '창조성, 힘, 자기 주도, 변화, 기술',
+          revKeyword: '무력감, 자기기만, 잠재력 미활용, 허무주의',
+          desc: '마법사 카드는 창조성과 힘, 자기 주도적인 행동을 상징합니다. 주변의 에너지를 통제하고 변화를 주도하는 능력을 나타내며, 새로운 가능성과 기술적인 역량을 표현합니다.',
+          love: '적극적인 사랑의 시작, 새로운 인연을 만들어냄',
+          money: '능력으로 경제적 성공',
+          health: '전인 회복',
+          career: '잠재력을 토대로 새로운 사업기회'
+        },
+        '2': {
+          name: '여사제 (A2)',
+          keyword: '직관, 지혜, 신비, 청순함, 내면의 힘',
+          revKeyword: '감정의 억눌림, 오해, 혼란, 속임수, 비현실적인 태도',
+          desc: '여사제 카드는 직관, 지혜, 그리고 신비로움을 상징합니다. 내면의 힘을 발휘하여 상황에 적응하고, 감정적인 안정과 성숙함을 지니고 있습니다. 역방향으로는 너무나 지나칠 경우 긴장의 억눌림, 혼란, 속임수에 주의가 필요하며, 현실을 비현실적으로 인식할 수 있습니다.',
+          love: '애매하지만 특별한 연애',
+          money: '신중하고 현명하지만 번거로운 필요',
+          health: '정신적 건강 유지 필요',
+          career: '승진의 기회와 성공'
+        },
+        '3': {
+          name: '여왕 (A3)',
+          keyword: '지혜, 성숙, 자제력, 지도자, 통찰',
+          revKeyword: '감정 통제 손실, 과도한 통제, 편협, 낭만',
+          desc: '여왕 카드는 지혜와 성숙함을 상징하며, 자제력과 지도자를 지닌 지도자의 상징입니다. 주변에 영향을 주고 통찰력을 발휘하며, 감정을 통제할 수 있습니다.',
+          love: '강렬한 사랑',
+          money: '지혜로운 투자와 지속적인 성장',
+          health: '당신이나 가까운 누군가의 임신',
+          career: '성공과 지속 가능한 리더십'
+        },
+        '4': {
+          name: '황제 (A4)',
+          keyword: '권력, 안정, 보호, 지도자, 신뢰',
+          revKeyword: '통제 손실, 무책임, 불만, 간섭',
+          desc: '황제 카드는 권력과 안정, 보호의 상징으로 지도자의 역할을 나타냅니다. 신뢰와 안정성을 주도하며, 주변을 보호하고 이끄는 역할을 합니다.',
+          love: '안정적이고 보호받는 사랑',
+          money: '안정적인 금전 상황, 지혜로운 투자와 재무 관리',
+          health: '건강한 신체와 정신, 꾸준한 관리와 안정',
+          career: '지도자로서의 진취적 역할, 권력과 역량을 바탕으로 성취'
+        },
+        '5': {
+          name: '교황 (A5)',
+          keyword: '지혜, 신성, 가르침, 안정, 철학',
+          revKeyword: '무지, 혼란, 판단력 상실, 미묘한 어려움',
+          desc: '교황 카드는 지혜와 신성한 가르침, 안정과 영력을 상징합니다. 주변에 지혜로운 조언을 제공하며, 신성한 지식을 전수하는 역할을 합니다.',
+          love: '안정된 사랑',
+          money: '보수적인 투자와 재무 관리',
+          health: '규칙적인 운동으로 인한 건강 관리',
+          career: '새로운 도약, 조직적이게 효율적인 목표 유지'
+        },
+        '6': {
+          name: '연인 (A6)',
+          keyword: '연애, 선택, 유대, 결합, 사랑의 갈등',
+          revKeyword: '불안, 선택 고민, 갈등 해소의 필요, 결합의 어려움',
+          desc: '연인 카드는 연애와 선택, 유대와 결합을 상징합니다. 서로에 대한 사랑과 갈등, 결합의 도전을 경험하는 시기를 나타냅니다.',
+          love: '깊은 사랑과 신뢰에 바탕을 두고 함께 극복',
+          money: '함께하는 경제적 결합, 재무 계획과 파트너십',
+          health: '서로에 대한 지원과 위로, 슬픔 회복',
+          career: '파트너십 중심의 신중한 진로 선택'
+        },
+        '7': {
+          name: '전차 (A7)',
+          keyword: '도전, 전진, 결단, 승리, 새로운 시작',
+          revKeyword: '방황, 결단력 상실, 충돌, 방향성 부재',
+          desc: '전차 카드는 도전과 결단, 정신적 상함으로 어떠한 장애물을 극복하려는 결단을 나타냅니다.',
+          love: '자신을 돌아본 후 도전적인 사랑',
+          money: '움직이는 재정, 무계획적 기회',
+          health: '건강에 대한 도전, 승리와 회복',
+          career: '강한 힘과 직감이 결단력 있게 나아가는 추진력'
+        },
+        '8': {
+          name: '힘 (A8)',
+          keyword: '힘, 용기, 내면의 힘, 지배, 자기 통제',
+          revKeyword: '무력감, 내면의 갈등, 힘의 상실, 통제력 상실',
+          desc: '힘 카드는 용기와 내면의 힘을 상징하며, 주어진 상황에 대해 자기 통제와 지배하는 능력을 나타냅니다.',
+          love: '내면의 힘을 발휘한 강렬한 관계',
+          money: '안정적인 재정 증가',
+          health: '운동 같은 새로운 건강한 습관',
+          career: '힘과 용기를 발휘한 경력 발전'
+        },
+        '9': {
+          name: '은둔자 (A9)',
+          keyword: '고요, 내면 탐험, 혼자, 깨달음, 대화의 필요',
+          revKeyword: '격리, 외로움, 소통의 어려움, 내적 갈등',
+          desc: '은둔자 카드는 고요와 내면의 탐험, 혼자서 깨달음을 찾는 시기를 나타냅니다. 대화와 소통이 중요한 순간입니다.',
+          love: '자신을 되돌아보는 시간',
+          money: '보수적인 관리',
+          health: '자신의 시간을 갖는 휴식',
+          career: '인정받는 경력을 위한 자기계발'
+        },
+        '10': {
+          name: '운명의 수레바퀴',
+          keyword: '운명, 전환, 주기, 성취, 행운의 변화',
+          revKeyword: '정체, 지연, 악함, 변화의 어려움',
+          desc: '운명의 수레바퀴 카드는 주기적인 변화와 성취, 행운의 변화를 나타내며, 삶의 흐름과 전환을 상징합니다.',
+          love: '운명적인 인연의 전환',
+          money: '끝이 보이는 경제적인 문제',
+          health: '건강의 변화, 성취와 안녕',
+          career: '진로의 변화와 행운'
+        },
+        '11': {
+          name: '정의',
+          keyword: '균형, 공평, 결정, 정의, 진리',
+          revKeyword: '불공평, 갈등, 어긋남, 판단의 오류',
+          desc: '정의 카드는 균형과 공평을 상징하며, 판단과 결정의 시기를 나타냅니다. 정의로 인한 공평한 결정이 필요한 상황입니다.',
+          love: '관계의 균형',
+          money: '부채 해결의 징조',
+          health: '균형잡힌 건강 유지',
+          career: '더 나은 일과 삶의 균형'
+        },
+        '12': {
+          name: '매달린 남자',
+          keyword: '희생, 매달림, 자기 희생, 제한, 교훈',
+          revKeyword: '해방, 변화, 자유, 간절함에서 벗어남',
+          desc: '매달린 남자 카드는 희생과 제한, 교훈을 의미하며, 자기 희생을 통한 깨달음의 시기를 나타냅니다.',
+          love: '연애와의 관계를 재고한 이별',
+          money: '경제적 난관',
+          health: '다른 관점으로 접근',
+          career: '업무에서의 제약'
+        },
+        '13': {
+          name: '죽음',
+          keyword: '변화, 종료, 새로운 시작, 변형, 재생',
+          revKeyword: '지연, 저항, 변화의 어려움',
+          desc: '죽음 카드는 변화와 종료를 상징하며, 현재의 상황에서 새로운 시작과 재생의 가능성을 나타냅니다.',
+          love: '관계의 종료와 새로운 시작',
+          money: '희생을 감수한 재정문제 해결',
+          health: '건강의 변화와 회복',
+          career: '새로운 커리어 시작'
+        },
+        '14': {
+          name: '절제',
+          keyword: '조절, 균형, 중재, 자제, 신중',
+          revKeyword: '쏠림, 풀어짐, 불안정, 과잉, 방임',
+          desc: '절제 카드는 조절과 균형을 의미하며, 신중한 선택과 중재의 상징입니다.',
+          love: '조절된 감정 표현, 균형 있는 관계',
+          money: '지출과 수입의 균형, 재정의 조절',
+          health: '신체와 정신의 균형, 건강한 생활 습관',
+          career: '업무와 개인 생활의 균형, 조절된 진로 선택'
+        },
+        '15': {
+          name: '악마',
+          keyword: '유혹, 결합, 속박, 욕망, 물질적인 얽힘',
+          revKeyword: '해방, 해소, 자유, 균형, 각성',
+          desc: '악마 카드는 유혹과 물질적인 결합을 상징하며, 욕망에 의한 어려움을 나타냅니다.',
+          love: '유혹에 빠진 결합된 관계, 자유로워지는 노력',
+          money: '속박된 경제적 상황, 보수적인 지출',
+          health: '욕망에 의한 건강 문제, 해방을 통한 회복',
+          career: '자유로운 커리어 선택을 향한 노력'
+        },
+        '16': {
+          name: '탑',
+          keyword: '변화, 파괴, 새로운 시작, 영감',
+          revKeyword: '강제적인 변화, 저항, 예기치 못한 어려움',
+          desc: '탑 카드는 강력한 파괴와 새로운 시작을 나타냅니다. 어떤 것이든 깨어져야 하고, 이 변화가 새로운 영감과 기회를 가져옵니다.',
+          love: '강렬한 감정의 변화, 새로운 사랑의 시작',
+          money: '재정 관리를 통한 작은 도약',
+          health: '건강 문제에 대한 예상치 못한 해결, 신체적인 변화',
+          career: '부정적이며 적대적인 주변 환경'
+        },
+        '17': {
+          name: '별',
+          keyword: '희망, 영감, 기대, 미래',
+          revKeyword: '실망, 혼란, 비현실적 기대',
+          desc: '별 카드는 희망과 기대에 가득 찬 시기를 나타냅니다. 미래에 대한 밝은 전망과 새로운 영감을 통해 삶의 방향을 찾을 수 있는 기회를 상징합니다.',
+          love: '한 단계 발전',
+          money: '재정적 안정과 목표 달성',
+          health: '건강 회복과 긍정적인 방법에 대한 희망',
+          career: '새로운 직업기회, 창작적이고 희망적인 커리어 선택'
+        },
+        '18': {
+          name: '달',
+          keyword: '감정, 미스터리, 직감, 변화',
+          revKeyword: '감정의 혼란, 비현실적인 두려움',
+          desc: '달 카드는 감정의 파동, 미스터리, 그리고 직감을 상징합니다. 삶의 변화와 함께 감정의 흐름이 놓여서 새로운 시각을 얻을 수 있음을 나타냅니다.',
+          love: '미스터리한 사랑의 시작',
+          money: '보수적인 투자',
+          health: '감정의 영향을 건강에 미치는 변화, 심리적인 측면에 주의',
+          career: '창의적이고 예술적인 분야에서의 성공'
+        },
+        '19': {
+          name: '태양',
+          keyword: '행복, 성공, 빛, 에너지',
+          revKeyword: '자만심, 무책임',
+          desc: '태양 카드는 행복과 성공, 빛과 에너지를 상징합니다. 긍정적인 시기를 함축하고 있으며 주변 환경에 긍정적인 영향을 끼칠 것입니다.',
+          love: '행복한 관계, 서로에게 빛을 주는 사랑',
+          money: '긍정적인 재정 상황, 성공적인 투자',
+          health: '건강과 에너지 넘치는 상태, 긍정적인 생활',
+          career: '새로운 높이에 도달'
+        },
+        '20': {
+          name: '심판 (A20)',
+          keyword: '심판, 결정, 변화, 책임',
+          revKeyword: '미루기, 회피',
+          desc: '심판 카드는 결정과 변화, 책임을 상징합니다. 현재 상황에서의 판단과 결정이 필요하며, 어떤 일이든 책임져야 할 때입니다.',
+          love: '관계에서 중요한 결정, 변화를 맞이하여 서로에게 책임을 다해야 하는 상황',
+          money: '최소 지출, 보수적인 투자',
+          health: '건강에 대한 변화와 관리가 필요',
+          career: '좋은 성과를 위한 끊임없는 노력 필요'
+        },
+        '21': {
+          name: '세계 (A21)',
+          keyword: '완성, 성취, 만족, 세계적',
+          revKeyword: '정체, 불완전',
+          desc: '세계 카드는 모든 것이 완성되고 성취되어 만족스러운 상태를 나타냅니다. 세계적인 성과와 완전한 상태에 도달한 시기입니다.',
+          love: '궁극의 목표 달성',
+          money: '자발적인 안정과 완성, 투자 등으로 인한 성취',
+          health: '건강이 완벽한 상태로 유지되거나, 치유의 완료',
+          career: '완벽한 성취와 주변에 영향력을 나타냄'
+        }
+      },
+      wands: {
+        '1': { name: 'Wands Ace (B1)', keyword: '새로운 출발, 에너지와 열정, 창의성과 기회', revKeyword: '늦어진 기회, 에너지 손실, 방향성 상실, 불안정한 시작', desc: 'Wands의 Ace는 새로운 출발과 열정을 상징하며, 창의성과 기회를 상징합니다. 이 카드는 새로운 시작을 나타내며, 긍정적인 열정과 에너지를 가져올 수 있습니다.', love: '새로운 사랑의 시작, 강렬한 에너지와 열정', money: '긍정적인 투자 또는 경제적인 기회, 진취적인 재무도 시작', health: '신체적인 활력과 새로운 건강한 시작', career: '새로운 직업적 기회 또는 프로젝트, 진취적인 커리어 시작' },
+        '2': { name: 'Wands Two (B2)', keyword: '계획과 결정, 힘과 협력, 협동과 동료 관계', revKeyword: '혼란과 불확실, 결정의 어려움, 권력의 손실', desc: 'Wands의 Two는 계획과 결정, 힘과 협력, 협동과 동료 관계를 나타냅니다. 이 카드는 협동과 열정에 힘입어 함께 성장하며, 동료들과 협력해서 목표를 달성하는 과정을 보여줍니다.', love: '협력적이고 열정적인 관계의 시작과 심화', money: '힘과 결정력을 통한 긍정적인 경제적 성장, 동료와의 협동으로 이루어진 경제적 성공', health: '건강한 균형과 활동적인 라이프스타일, 동료들과의 협동적인 케어', career: '힘과 결정력을 통한 긍정적인 진로와 프로젝트, 동료들과의 협동적인 커리어 발전' },
+        '3': { name: 'Wands Three (B3)', keyword: '탐험과 모험, 자아 찾기, 열정과 에너지', revKeyword: '방황과 매몰됨, 혼란, 에너지 손실', desc: 'Wands의 Three는 탐험과 모험, 자아 찾기, 열정과 에너지를 상징합니다. 이 카드는 새로운 영역에서 열정과 에너지를 발현하는 시기를 나타냅니다.', love: '새로운 사랑의 모험, 강렬한 사랑의 시작', money: '탐험과 모험을 통한 긍정적인 기회, 열정과 에너지를 통한 재정적 성공', health: '활력적이고 건강한 라이프스타일, 운동과 에너지에 대한 관심', career: '새로운 도전과 탐험을 통한 커리어 발전, 새로운 기회와 열정을 통한 진로' },
+        '4': { name: 'Wands Four (B4)', keyword: '안정, 기반 구축, 인내와 규율', revKeyword: '불안정, 기반이 흔들림, 인내 부족', desc: 'Wands의 Four는 인내와 기반을 구축하는 단계를 나타냅니다. 이 카드는 현재의 상황에서 인내와 규율을 유지하며 미래를 위한 기반을 다지는 과정을 의미합니다.', love: '안정적이고 지속적인 관계, 기반을 다지며 발전', money: '신중한 투자와 재무 계획, 안정된 경제 기반', health: '규칙적인 운동과 건강한 라이프스타일로 안정적인 건강 유지', career: '안정적인 직업 환경, 기반을 다져 나가는 진로 발전' },
+        '5': { name: 'Wands Five (B5)', keyword: '변화, 도전, 열정', revKeyword: '정체, 교감 부족, 에너지 소모', desc: 'Wands의 Five는 도전적이고 열정적인 상황을 나타냅니다. 이 카드는 어떤 변화나 도전에 직면하고 있음을 시사합니다.', love: '관계에서의 변화와 도전, 열정적인 대화와 소통이 필요', money: '경제적인 도전에 직면, 새로운 아이디어나 접근법이 필요', health: '건강 문제에 도전, 신체 활동과 에너지 관리가 필요', career: '직업에서의 도전과 열정, 새로운 일에 도전할 준비가 필요' },
+        '6': { name: 'Wands Six', keyword: '성취, 성공, 공유', revKeyword: '지연, 불안, 자아 희생', desc: 'Wands의 Six는 성취와 성공을 나타내며, 주변과의 공유와 협력을 강조합니다.', love: '관계에서의 성취와 성공, 서로에 대한 공유와 협력', money: '재정적인 성취와 성공, 투자와 협력으로 이루어진 금전적인 과정', health: '건강에 대한 목표 달성, 운동이나 치유적인 활동에 대한 성공', career: '직업에서의 성취와 공동 작업, 팀워크와 협력을 통한 성공' },
+        '7': { name: 'Wands Seven', keyword: '도전, 기회, 희망', revKeyword: '잃어버린 기회, 불안, 괴로움', desc: 'Wands의 Seven은 도전적이고 활기찬 에너지를 상징하며, 새로운 기회와 희망을 의미합니다. 그러나 역방향에서는 기회를 놓치거나 잃어버렸을 때의 불안과 괴로움을 나타냅니다.', love: '새로운 관계의 도전과 기회, 희망적인 시작', money: '긍정적인 도전과 기회, 투자나 사업 기회', health: '건강 개선을 위한 도전, 새로운 희망적인 시작', career: '직업에서의 도전과 새로운 기회, 전진적인 발전' },
+        '8': { name: 'Wands Eight', keyword: '행복한 가정, 안정, 성공', revKeyword: '가정의 불안, 불안정, 비판', desc: 'Wands의 Eight은 안정적인 가정과 성공을 상징합니다. 가정 내에서 행복하고 안정된 상태에서 성취의 높은 점을 나타냅니다. 그러나 역방향에서는 가정 내의 불안, 불안정, 혹은 외부의 비판으로 인해 안정성이 어려울 수 있음을 나타냅니다.', love: '안정적인 가정에서의 행복한 사랑, 가족의 성공', money: '금전적인 안정과 성공, 가정에서의 투자 또는 사업의 성과', health: '신체적인 안정과 건강, 가정에서의 행복한 환경과 건강에 긍정적인 영향', career: '직업에서의 안정과 성공, 행복한 직장 환경' },
+        '9': { name: 'Wands Nine', keyword: '비전, 성공, 희망', revKeyword: '비전의 부족, 좌절, 방향성의 손실', desc: 'Wands의 Nine은 비전과 희망을 상징하며 성공을 향한 노력을 나타냅니다. 비전을 향해 나아가면서 긍정적인 결과를 얻을 수 있습니다. 그러나 역방향에서는 비전의 부족, 좌절, 방향성의 손실이 나타날 수 있습니다.', love: '긍정적인 비전을 함께 가는 사랑의 발전, 희망적인 가정', money: '투자나 사업에서의 성공, 재정적인 안정을 향한 노력', health: '건강에 대한 긍정적인 비전, 신체적인 성취', career: '성공적인 직업 또는 프로젝트, 목표를 향한 진취적인 노력' },
+        '10': { name: 'Wands Ten', keyword: '완성, 성취, 인내', revKeyword: '지연, 좌절, 성과의 부족', desc: 'Wands의 Ten은 어떤 목표를 완성하고 성취한 상태를 나타냅니다. 이는 긍정적인 결과와 인내의 결실을 상징합니다. 그러나 역방향에서는 지연, 좌절, 미완성 또는 성과의 부족이 나타날 수 있습니다.', love: '두 사람 간의 관계에서 완성된 상태, 결혼 또는 안정된 관계', money: '긍정적인 투자 또는 사업 결과, 재정적인 안정', health: '건강 상태에서의 완료, 몸과 마음의 균형', career: '성공적인 프로젝트 완료, 인성과 성취를 가져다 주는 직업적 성공' },
+        'Page': { name: 'Wands Page', keyword: '새로운 기회, 탐험, 에너지', revKeyword: '신중함 부족, 무모함, 소홀함', desc: 'Wands의 Page는 새로운 기회, 탐험, 에너지를 나타냅니다. 이 카드는 주변의 가능성을 탐험하고 새로운 아이디어나 프로젝트에 도전하는 상황을 보여줍니다.', love: '새로운 사랑의 기회, 미소, 경험적이고 즐거운 관계', money: '긍정적인 금전적 전환, 투자나 사업 기회', health: '새로운 건강한 도전, 활동적인 생활 방식 도입', career: '새로운 작업 기회, 창의적인 프로젝트, 새로운 시작' },
+        'Knight': { name: 'Wands Knight', keyword: '열정, 탐험, 행동', revKeyword: '무모함, 주의 부족, 충동성', desc: 'Wands의 Knight는 열정과 탐험의 정신, 행동을 상징합니다. 이 카드는 주체적이고 에너지 넘치는 특성을 가지고 있습니다. 역방향에서는 무모함, 주의 부족, 충동성이 강조될 수 있습니다.', love: '새로운 사랑의 탐험, 열정적인 관계 시작', money: '긍정적인 투자 또는 경제적인 기회, 열정적인 비즈니스 탐험', health: '활동적이고 건강한 라이프스타일, 운동의 중요성', career: '새로운 프로젝트나 작업의 도전, 열정과 행동으로 성공 가능' },
+        'Queen': { name: 'Wands Queen', keyword: '자신감, 열정, 명령', revKeyword: '자만심, 터무니 없음, 강압적', desc: 'Wands의 Queen은 자신감, 열정, 명령적인 특성을 나타냅니다. 이 카드는 주도력이 강하고 적극적인 성향을 보여줍니다. 역방향에서는 자만심, 터무니 없음, 강압적인 면모가 부각될 수 있습니다.', love: '열정적이고 자신감 있는 사랑의 표현, 리더십이 있는 관계', money: '긍정적인 도전에 자신감을 가짐, 경영 또는 투자에 대한 열정', health: '몸과 마음에 활기찬 에너지, 운동이나 활동이 필요', career: '리더십과 자기주장이 강조되는 작업, 프로젝트에서의 성공' },
+        'King': { name: 'Wands King', keyword: '에너지, 창조성, 영향력', revKeyword: '폭주, 제어 잃음, 무책임', desc: 'Wands의 King은 에너지, 창조성, 그리고 영향력을 나타냅니다. 이 카드는 목표를 향해 나아가는 열정적이고 지도력 있는 특성을 상징합니다. 그러나 역방향에서는 에너지의 폭주, 제어 잃음, 무책임한 행동 등이 부각될 수 있습니다.', love: '열정적이고 자신감 있는 사랑 표현, 파트너에게 영향을 미침', money: '창조적인 비즈니스 또는 투자, 긍정적인 재무 상태', health: '에너지 넘치고 건강한 상태, 활동적인 생활 필요', career: '리더십, 창조성, 영향력을 통한 성공적인 경력 발전' }
+      },
+      cups: {
+        '1': { name: 'Cups Ace', keyword: '새로운 사랑, 감정의 시작, 순수한 감정', revKeyword: '사랑의 기회 놓침, 감정적인 어려움, 감정의 허점', desc: 'Cups의 Ace는 새로운 감정과 시작과 순수한 감정을 나타냅니다. 이것은 새로운 사랑, 감동, 혹은 강렬한 출발을 상징합니다.', love: '새로운 사랑의 시작, 감동적인 만남, 순수하고 긍정적인 감정', money: '예기치 못한 재정의 지원이나 기회, 감사와 도움', health: '신체적이고 감정적인 치유의 시작, 긍정적인 신체 상태', career: '새로운 프로젝트나 작업에 대한 기회, 열정과 환상을 통한 성공적인 경력 발전' },
+        '2': { name: 'Cups Two', keyword: '협력적인 관계, 조화, 파트너십, 감정의 균형', revKeyword: '관계의 불균형, 갈등, 의사 소통의 어려움', desc: 'Cups의 Two는 감정적인 조화와 협력적인 관계를 나타냅니다. 두 인물이 함께 손을 맞잡고 있는 그림은 파트너십과 협력을 상징합니다.', love: '조화롭고 협력적인 관계, 파트너십의 중요성, 서로에 대한 이해와 협력', money: '금전적인 협력, 투자 또는 협업을 통한 공정한 경제적 결과', health: '건강과 균형을 유지하는 건강 유지, 관계의 중요성', career: '팀워크와 협업을 강조, 동료와의 조화로운 업무 환경' },
+        '3': { name: 'Cups Three', keyword: '감정적인 풍요, 호응, 감정의 향상', revKeyword: '감정적인 갈등, 헤어질 수 없는 감정적인 혼란', desc: 'Cups의 Three는 감정의 다양성과 그 중요한 흐름을 나타냅니다. 세 컵이 쌓여 있는 그림에서는 감정적인 풍요로움과 향상이 표현되어 있습니다.', love: '감정적인 풍요로움, 호응, 감정의 향상', money: '감정적인 풍요로움을 통한 경제적 안정, 투자의 성공', health: '감정적인 상태로 연결된 긍정적인 영향, 스트레스 해소', career: '고립된 환경을 통합한 성과와 향상, 동료와의 조화로운 관계' },
+        '4': { name: 'Cups Four', keyword: '안정된 감정, 안정적인 관계, 안정적인 감정적 기반', revKeyword: '감정적인 불안, 관계에서의 불안정성, 감정의 동요', desc: 'Cups의 Four는 안정된 감정을 상징하며, 그림에는 네 개의 컵이 균형 있게 배열되어 안정감을 나타냅니다.', love: '안정된 관계, 서로의 감정을 이해하고 받아들임', money: '금전적 안정을 통한 안정된 상황, 재정적인 안정', health: '감정적 안정으로 인한 신체적 안정, 건강한 감정 표현', career: '안정된 업무 환경, 동료 간의 조화로운 협업' },
+        '5': { name: 'Cups Five', keyword: '갈등, 갈등의 정점, 감정의 폭발', revKeyword: '갈등 해소, 감정의 안정, 조절된 감정', desc: 'Cups의 Five는 갈등과 감정의 폭발을 나타내며, 그림에서는 컵이 갈등을 상징합니다.', love: '갈등이 있을 수 있으나 이를 해결하면 더 강한 연결이 될 수 있음', money: '재정적인 갈등이나 불화, 조직과 소통으로 해결해야 함', health: '감정의 폭발이 건강에 영향을 미칠 수 있음, 감정 관리가 필요', career: '업무 갈등이나 감정적인 표출이 발생할 수 있음, 조절과 해결이 필요' },
+        '6': { name: 'Cups Six', keyword: '행복한 관계, 공동의 성장, 대화와 협력', revKeyword: '갈등, 불화, 대화의 어려움', desc: 'Cups의 Six는 행복하고 조화로운 관계를 나타내며, 그림에는 두 인물이 함께 있는 모습이 나타납니다.', love: '행복하고 서로를 이해하는 관계, 공동의 성장', money: '협력과 공동의 목표를 향해 나아가는 경향', health: '사랑과 지지에 의해 건강이 좋아지는 경향', career: '동료와 함께 협력하여 성공을 이루는 경향' },
+        '7': { name: 'Cups Seven', keyword: '선택, 상황에 대한 깊은 이해, 내적 고민', revKeyword: '후회, 오해, 결정의 어려움', desc: 'Cups의 Seven은 선택과 내적 고민을 나타냅니다. 그림에는 일곱 개의 컵이 표시되어 있고, 각 컵은 상황에 대한 다양한 선택을 나타냅니다. 이 카드는 결정을 내리기 전에 심층적으로 상황을 이해하고 내적 고민을 하는 필요성을 강조합니다.', love: '상황에 대해 심층적으로 이해하고 선택하는 과정에서 나타나는 감정적인 고민', money: '재무적인 결정에 대한 내적 고민이 필요함을 나타냄', health: '건강과 관련된 중요한 결정에 대한 내적 탐구', career: '진로나 업무와 관련된 중요한 결정에 대한 고민과 선택이 필요함을 나타냄' },
+        '8': { name: 'Cups Eight', keyword: '변화, 축복, 행복한 변화, 새로운 관점', revKeyword: '주의가 필요한 변화, 손실, 실망', desc: 'Cups의 Eight은 변화와 그에 따른 축복을 나타냅니다. 여덟 개의 컵이 새로운 시작이나 긍정적인 변화를 표현하고 있습니다. 이 카드는 새로운 시작과 긍정적인 변화를 통해 상황을 변화시키는 데 의미가 있습니다.', love: '새로운 시작과 긍정적인 변화를 통해 새로운 사랑이 발생할 수 있거나 사랑이 찾아올 수 있음', money: '긍정적인 변화를 통해 재정적인 면에서 행운이 찾아올 수 있음', health: '신체적이나 정신적인 변화를 통해 건강이 개선되는 상황', career: '새로운 변화를 통해 직업이나 경력에서 새로운 기회가 나타날 수 있음' },
+        '9': { name: 'Cups Nine', keyword: '성취, 만족, 감사함, 완성', revKeyword: '만족감 상실, 감사하지 못함, 불만족', desc: 'Cups의 Nine은 만족과 성취를 상징합니다. 그림에는 아홉 개의 컵이 쌓여 있고, 이는 성취와 완성된 상태를 나타냅니다. 이 카드는 목표를 달성하고 그에 따른 만족감을 의미합니다.', love: '현재의 사랑 관계에서 만족과 성취가 높아질 수 있음', money: '경제적인 목표를 달성하여 만족과 성취를 경험할 수 있음', health: '건강적인 성취와 건강 관리에 대한 만족을 느낄 수 있음', career: '직장이나 프로젝트에서 성공을 경험하고 성취를 얻을 수 있음' },
+        '10': { name: 'Cups Ten', keyword: '완성, 고요, 성공, 대만족', revKeyword: '만족감 상실, 감사하지 못함, 불만족', desc: 'Cups의 Ten은 감정적인 성취와 마음의 고요함을 나타냅니다. 그림에는 열 개의 컵이 쌓여 있어 높은 만족과 완성된 상태를 표현하고 있습니다. 이 카드는 목표를 성공적으로 달성하고 만족감을 얻은 후에 찾아오는 고요와 안정을 상징합니다.', love: '사랑의 관계에서 높은 만족과 성공을 경험함', money: '재정적인 목표를 달성하고 안정을 찾음', health: '건강한 목표를 성공적으로 이루고 평온한 상태에 도달함', career: '직장이나 프로젝트에서 큰 성공을 거두고 안정을 찾음' },
+        'Page': { name: 'Cups Page', keyword: '예감, 창의성, 메시지, 새로운 시작', revKeyword: '소란, 헛된 예상, 통제 문제, 감정 표현 부족', desc: 'Cups의 Page는 새로운 감정이나 메시지를 나타내는데, 주로 어떤 종류의 예감이나 감정적인 충동을 통해 표현됩니다. 이 카드는 창의성이 풍부하고 새로운 시작이나 기회에 대한 예감을 나타냅니다.', love: '새로운 사랑의 가능성이나 감정에 대한 메시지', money: '창의적인 아이디어와 기회에 대한 예감', health: '감정적인 회복이나 새로운 건강 전략에 대한 고려', career: '창의적인 프로젝트나 새로운 직업 기회에 대한 예감' },
+        'Knight': { name: 'Cups Knight', keyword: '열정, 로맨스, 행동, 적극성', revKeyword: '감정 표현 부족, 과도한 감정 통제, 엇갈린 감정', desc: 'Cups의 Knight는 열정과 행동을 상징하며 주로 로맨틱하고 열정적인 상황에서 나타납니다.', love: '로맨틱하고 열정적인 로맨스, 그리고 감정적인 의지를 나타냅니다.', money: '감각적인 깊이와 이해로 인연을 잘 이해함', health: '감정적인 행복과 건강에 대한 적극적인 접근', career: '열정적이고 적극적인 직업적 기회 또는 행동' },
+        'Queen': { name: 'Cups Queen', keyword: '감정적 지혜, 이해, 배려, 영감', revKeyword: '감정적인 무감각, 이해 부족, 감정 통제 실패', desc: 'Cups의 Queen은 감정적인 지혜와 이해, 그리고 배려를 상징합니다. 이 카드는 영감적이며 민감한 면에서 다가오며, 주변의 감정을 잘 이해하고 조절할 수 있는 능력을 나타냅니다.', love: '감정적인 깊이와 이해로 인연을 잘 이해함, 안정적인 사랑 또는 관계', money: '감정적인 자제를 바탕으로 한 재정적 안정과 투자', health: '감정적인 균형을 유지하며 나아가는 건강한 삶의 방향', career: '이끄는 지도력과 감정적인 이해를 활용한 성공적인 직업적 발전' },
+        'King': { name: 'Cups King', keyword: '감정적인 통제, 지혜, 안정, 지도력', revKeyword: '감정적인 통제 상실, 감정적인 불안, 결정력 상실', desc: 'Cups의 King은 감정적인 통제와 지혜, 그리고 안정을 상징합니다. 이 카드는 지도력 있는 감정적인 지혜를 통해 주변을 안정시키고 이끌어 나가는 역할을 나타냅니다.', love: '안정적이고 지혜로운 사랑의 지도자 또는 가족 관계의 안정성', money: '감정적 지혜와 통제를 통한 재정적 안정과 투자', health: '감정적인 안정을 유지하여 나아가는 건강한 삶의 방향', career: '지혜롭고 안정된 리더십으로 인한 직업적 성공과 안정성' }
+      },
+      swords: {
+        '1': { name: 'Swords Ace', keyword: '새로운 아이디어, 정신적인 시작, 결단력, 혁신', revKeyword: '혼란, 결단력 부족, 정신적인 갈등', desc: 'Swords의 Ace는 새로운 아이디어와 정신적인 시작을 상징합니다. 이 카드는 결단력 있고 혁신적인 에너지를 나타내며, 주로 정신적인 도전에 대한 적극적인 태도를 강조합니다.', love: '새로운 사랑의 시작 또는 정신적으로 도전적인 관계의 전환', money: '혁신적인 아이디어로 인한 경제적 성장', health: '정신적인 시작과 결단력을 통한 건강한 변화와 성장', career: '새로운 아이디어나 프로젝트에 대한 결단력 있고 혁신적인 진행' },
+        '2': { name: 'Swords Two', keyword: '갈등, 우유부단', revKeyword: '해결, 조화', desc: 'Swords의 Two는 갈등과 그로 인한 결론을 상징합니다. 역방향 시에는 갈등이 해결되고 조화로운 상태로 나아가고 있을 수 있습니다.', love: '갈등이 생기는 상황', money: '수입과 지출의 불균형', health: '내적 갈등으로 인한 고통', career: '우유부단함으로 갈등 유발' },
+        '3': { name: 'Swords Three', keyword: '갈등, 분쟁, 결정', revKeyword: '해소, 타협, 조화', desc: 'Swords의 Three는 갈등이나 분쟁의 상황을 나타내며, 어려운 결정이 필요할 수 있음을 시사합니다. 이 카드는 감정적인 도전이나 실망을 나타내기도 합니다.', love: '감정적 실망', money: '경제적 어려움', health: '스트레스와 건강 도전', career: '갈등과 어려운 결정' },
+        '4': { name: 'Swords Four', keyword: '갈등, 재협, 깨달음, 정직', revKeyword: '해소, 풀림, 변화, 감정적 해방', desc: 'Swords의 Four는 갈등과 재협에서 벗어나 깨닫고 배울 수 있는 시간을 나타냅니다. 정신적인 회복과 새로운 관점을 얻는 과정을 경험할 수 있습니다.', love: '휴식을 취하는 시기', money: '재정적 안정과 변화', health: '정신적 회복과 감정적 해방', career: '업무에서의 깨달음과 새로운 시작' },
+        '5': { name: 'Swords Five', keyword: '손실, 갈등, 분리, 비틀림', revKeyword: '회복, 해소, 조화, 풀림', desc: 'Swords의 Five는 갈등과 손실을 나타내며, 상황에서 이긴다고 해도 그에 따르는 갈등과 분리가 있을 수 있음을 암시합니다. 이 카드는 이기고자 하는 욕심이 과해서 상호작용의 손실이 발생할 수 있다고 경고합니다.', love: '연애로 인한 근심', money: '손실과 경쟁', health: '스트레스와 갈등으로 인한 영향', career: '경쟁과 이기려는 욕심으로 인한 갈등' },
+        '6': { name: 'Swords Six', keyword: '승리, 성취, 해결, 경험', revKeyword: '지연, 방해, 불안, 포기', desc: 'Swords의 Six는 어려움을 벗어나는 과정에서 승리와 해결을 상징합니다. 이 카드는 문제를 극복하고 새로운 시작으로 나아가는 전환 기간을 나타냅니다.', love: '어려움을 극복해 해피 엔딩', money: '계획적인 안정과 문제 해결', health: '회복과 건강 상태 개선', career: '업무에서의 성공과 진흥' },
+        '7': { name: 'Swords Seven', keyword: '비겁함, 혼란, 결투, 선택', revKeyword: '회피, 타협, 해결, 평화', desc: 'Swords의 Seven은 갈등과 혼란을 나타내며, 갈등적인 상황에서 선택이 필요함을 암시합니다. 이 카드는 일부 어려운 결정을 내리고 문제를 해결해 나가야 함을 나타냅니다.', love: '속임수가 있는 불안정한 연애', money: '금전적 갈등과 경쟁', health: '건강 문제에 대한 도전과 선택', career: '업무 상의 갈등과 해결 방법의 모색' },
+        '8': { name: 'Swords Eight', keyword: '변화, 깨달음, 신념', revKeyword: '거부, 미뤄짐, 무시, 변화 저항', desc: 'Swords의 Eight은 변화와 깨달음을 나타내며, 새로운 아이디어나 제안이 주어질 수 있음을 암시합니다. 이 카드는 변화와 개선을 상징합니다.', love: '새로운 관계의 시작', money: '투자의 기회', health: '건강 상태 개선을 위한 변화', career: '주저함 없이 새로운 기회와 변화 수용' },
+        '9': { name: 'Swords Nine', keyword: '압박, 교훈, 자극, 고난', revKeyword: '해방, 극복, 새로운 시작, 자유', desc: 'Swords의 Nine은 압박과 고난 속에서 교훈을 얻는 상황을 나타냅니다. 이 카드는 자극과 변화를 통해 어려움을 극복할 수 있는 힘을 찾아야 함을 시사합니다.', love: '어려운 시기를 극복하고 교훈 얻음', money: '경제적 압박과 교훈을 통한 금전 학습', health: '건강 문제에 대한 압박과 극복', career: '업무 상의 어려움과 교훈을 통한 성장' },
+        '10': { name: 'Swords Ten', keyword: '종결, 변화, 해방, 마무리', revKeyword: '지연, 방해, 미룸, 투자', desc: 'Swords의 Ten은 어려운 상황의 마무리와 변화를 나타내며, 고난과 어려움에 종지부를 찍고 새로운 시작을 할 수 있음을 암시합니다.', love: '어려운 관계의 종결과 새로운 시작', money: '경제적인 어려움의 끝과 긍정적인 변화', health: '건강 문제의 해결과 회복', career: '업무에서의 어려움 해결과 새로운 경로의 시작' },
+        'Page': { name: 'Swords Page', keyword: '새로운 아이디어, 탐구, 소식, 적극성', revKeyword: '무관심, 소통, 투명성 부족, 간과', desc: 'Swords의 Page는 새로운 아이디어를 가지고 탐구하는 데 중점을 둡니다. 이 카드는 적극성과 지적 호기심을 상징하며 새로운 정보나 소식을 받을 수 있는 상황을 나타냅니다.', love: '새로운 관점으로 접근하고 적극적인 소통', money: '금전적인 새로운 아이디어와 탐구', health: '건강에 대한 새로운 관심과 솔루션 탐색', career: '업무에서 새로운 아이디어와 적극성을 통한 발전' },
+        'Knight': { name: 'Swords Knight', keyword: '진취적인 행동, 의지, 도전', revKeyword: '충돌, 무모, 감정 제어 부족, 갈등', desc: 'Swords의 Knight는 행동과 의지에 중점을 두며 도전적인 성향을 가지고 있습니다. 이 카드는 적극적으로 문제에 대처하고 목표를 향해 진취하는 모습을 상징합니다.', love: '적극적인 행동으로 관계 발전', money: '목표를 향한 무모한 도전과 금전적 성장', health: '건강 목표에 대한 적극적인 대응', career: '목표 달성을 위한 진취적인 업무 처리' },
+        'Queen': { name: 'Swords Queen', keyword: '명확성, 지성, 전략, 독립성', revKeyword: '감정 통제 손실, 비탄성, 냉담함, 자기 중심적', desc: 'Swords의 Queen은 명확성과 지성을 상징하며 독립적이고 독자적인 태도를 가지고 있습니다. 이 카드는 극단적인 판단과 냉철함으로 문제에 접근하는 특성을 나타냅니다.', love: '냉철하고 독립적인 관계, 지적 소통', money: '전략적인 금전 관리와 독립적인 경제 상태', health: '지적 접근으로 건강에 대한 관리', career: '능력 있는 업무 처리' },
+        'King': { name: 'Swords King', keyword: '지적 지도자, 분석, 권위, 결단력', revKeyword: '폭군, 감정 통제 상실, 독단, 감정적인 결정, 강압적', desc: 'Swords의 King은 지적인 지도자로서 분석적이며 결단력 있는 성향을 상징합니다. 이 카드는 권위와 의사 표현에 강한 영향을 주며, 객관적인 판단을 중시합니다.', love: '사회적 지위가 높은 사람과의 만남', money: '객관적인 판단으로 투자', health: '지적 접근으로 건강 유지 및 관리', career: '전문성을 인정받음' }
+      },
+      pentacles: {
+        '1': { name: 'Pentacles Ace', keyword: '풍부함, 기회, 신시, 성공의 시작', revKeyword: '응집, 미확정, 미진, 기회의 소실', desc: 'Pentacles의 Ace는 풍부함과 성공의 시작을 상징하며 새로운 기회를 나타냅니다. 이 카드는 양의 에너지와 풍요, 신시를 통해 새로운 시작의 가능성을 암시합니다.', love: '새로운 사랑의 기회와 안정적인 관계의 시작', money: '금전적 풍부함과 안정, 투자의 기회', health: '건강에 대한 새로운 시작과 안정', career: '성공적인 진로나 프로젝트의 시작, 안정적인 직업 기회' },
+        '2': { name: 'Pentacles Two', keyword: '협력, 안정, 파트너십, 균형', revKeyword: '불안정, 혼란, 파트너십 문제, 균형 상실', desc: 'Pentacles의 Two는 협력과 안정적인 파트너십을 나타내며, 자원의 균형을 유지하려는 노력을 상징합니다. 이 카드는 일상적인 문제에 대한 균형을 유지하는 데 중점을 둡니다.', love: '연애와 일의 균형에 중점', money: '자원의 균형과 안정적인 금전 상황', health: '건강한 라이프스타일의 유지와 균형', career: '업무와 일상생활에서의 안정과 협력' },
+        '3': { name: 'Pentacles Three', keyword: '팀워크, 성취, 안정, 효율', revKeyword: '지연, 불안, 혼란, 협력 문제', desc: 'Pentacles의 Three는 성취와 안정을 상징하며, 효율적인 협력과 팀워크의 중요성을 강조합니다. 이 카드는 개인의 노력과 협력을 통해 목표를 달성하고 안정된 기반을 쌓을 수 있는 상황을 나타냅니다.', love: '관계에서의 협력과 공동의 목표 달성', money: '안정적인 재정 상태와 협력적인 투자', health: '협력적인 지원을 통한 건강 유지', career: '동료와의 협력과 공동 작업으로 성과 달성' },
+        '4': { name: 'Pentacles Four', keyword: '안정, 풍요, 안탁, 보안', revKeyword: '불안, 자원 부족, 불만족, 안전 상실', desc: 'Pentacles의 Four는 안정과 안탁, 보안에 중점을 둔 카드로, 현재의 상황을 유지하려는 욕구를 나타냅니다. 그러나 역방향에서는 불안하고 불안정한 상태를 시사할 수 있습니다.', love: '안정적이고 안전한 관계', money: '재정적인 안정과 풍요, 활력의 필요성', health: '건강한 라이프스타일과 안정된 상태', career: '직장에서의 안정과 보안을 유지하려는 노력' },
+        '5': { name: 'Pentacles Five', keyword: '손실, 어려움, 경제적 문제, 변화', revKeyword: '회복, 해결, 긍정적 전환, 재정 복구', desc: 'Pentacles의 Five는 손실과 어려움을 상징하며, 주로 경제적인 어려움이나 변화로 인한 어려움을 나타냅니다. 그러나 역방향에서는 회복과 긍정적인 전환의 가능성을 시사합니다.', love: '관계에서의 어려움과 손실, 서로에 대한 지지가 필요', money: '경제적 문제와 손실, 재무 상태의 어려움', health: '건강 문제나 불안정한 상태, 전문적인 도움 필요', career: '직업이나 경력에서의 어려움과 변화, 도움을 받아야 할 수도 있음' },
+        '6': { name: 'Pentacles Six', keyword: '성공적인 투자, 협력, 효율적인 업무, 성취', revKeyword: '미흡한 협력, 업무의 지연, 투자 손실, 성취 부족', desc: 'Pentacles의 Six는 투자와 협력을 통한 성공과 성취를 나타내며, 자신의 성공을 다른 이들과 공유하는 의지를 상징합니다. 역방향에서는 협력이 미흡하거나 업무가 지연되어 성취가 충분하지 않을 수 있음을 시사합니다.', love: '서로간에 조율의 필요성', money: '성공적인 투자와 경제적인 협력, 부와 공유', health: '건강에 대한 효율적인 관리와 지원', career: '협력과 공유를 통한 업무의 성취' },
+        '7': { name: 'Pentacles Seven', keyword: '성공적인 투자, 재정 성장, 안정적인 기반, 성공의 열쇠', revKeyword: '투자 손실, 재정 어려움, 불안정한 기반, 성공의 지연', desc: 'Pentacles의 Seven은 성공적인 투자와 재정 성장을 상징하며, 현재의 노력이 나중에 어떤 결과를 가져올지 평가하고 대비하는 시기를 나타냅니다. 역방향에서는 투자의 결과가 기대에 못 미치거나 재정적인 어려움이 발생할 수 있음을 시사합니다.', love: '관계가 이전보다 발전', money: '장기적인 투자', health: '지속적인 노력이 이로운 결과를 가져오는 시기', career: '일의 수확기, 한 단계 높아지는 경력' },
+        '8': { name: 'Pentacles Eight', keyword: '성공적인 투자, 재정 안정, 경제적 보상, 성과', revKeyword: '투자 손실, 재정 어려움, 성과 지연, 경제적인 어려움', desc: 'Pentacles의 Eight은 성공적인 투자와 노력에 대한 경제적 보상을 나타내며, 현재의 노력이 성과를 거둘 수 있음을 시사합니다. 역방향에서는 투자의 결과가 예상보다 손실이나 지연이 있을 수 있으며 재정적인 어려움이 나타날 수 있습니다.', love: '관계에서의 투자와 노력으로 긍정적인 결과를 가져옴', money: '재정적인 투자와 안정된 경제적 상태', health: '건강에 대한 지속적인 노력이 긍정적인 결과를 가져오는 것', career: '현재의 노력과 투자가 나중에 성과로 이어질 것' },
+        '9': { name: 'Pentacles Nine', keyword: '안정된 성과, 성공적인 완료, 풍요로운 보상, 목표 달성', revKeyword: '지연된 성과, 불만족, 미완성, 목표 미도달', desc: 'Pentacles의 Nine은 안정된 성과와 풍요로운 보상을 나타내며, 목표를 달성한 결과로 인해 개인적인 안정과 만족을 느끼는 상황을 상징합니다. 역방향에서는 목표 달성이 지연되거나 불만족이 생길 수 있으며, 아직 완성되지 않은 부분이 있을 수 있습니다.', love: '현실적인 연애에서 발전이 생김', money: '안정된 재정 상태와 목표 달성을 통한 보상', health: '목표한 건강 상태에 도달하여 안정과 만족을 느낌', career: '목표를 달성하고 안정된 경영 상태를 유지함으로써 성과를 누리는 상황' },
+        '10': { name: 'Pentacles Ten', keyword: '완성, 성공, 풍요로움, 축복', revKeyword: '손실, 부족, 경제적 어려움, 실패', desc: 'Pentacles의 Ten은 완성과 성공, 풍요로움, 가문의 축복을 나타내며, 모든 것이 풍성하고 안정되어 있는 상태입니다. 역방향에서는 손실이나 부족, 경제적인 어려움, 또는 목표를 달성하지 못하는 실패의 가능성이 있습니다.', love: '안정된 가정과 가족, 사랑의 축복과 풍요로움', money: '경제적인 성공과 풍요로움, 재정의 축복', health: '건강하고 안정된 상태, 가정의 풍요', career: '성공적인 직업 또는 사업, 안정된 경영 상태' },
+        'Page': { name: 'Pentacles Page', keyword: '신뢰할만한 소식, 학습과 발전, 새로운 시작, 실용적인 접근', revKeyword: '정보 부족, 경험 부족, 주의력 부족, 실수의 가능성', desc: 'Pentacles의 Page는 새로운 지식을 얻기 위한 탐구와 발전, 현실적인 관점에서의 새로운 시작을 나타냅니다. 이 카드는 신뢰할 만한 소식과 기회가 오고 있다는 것을 시사합니다. 그러나 역방향에서는 정보 부족이나 경험이 부족하여 주의가 필요하며, 실수의 가능성이 있을 수 있습니다.', love: '새로운 사랑의 시작', money: '경제적인 발전, 재무 개선', health: '새로운 건강한 습관의 시작', career: '새로운 직무나 프로젝트 시작' },
+        'Knight': { name: 'Pentacles Knight', keyword: '실용적인 행동, 목표 지향적인 노력, 안정된 진취성, 실현 가능성', revKeyword: '무책임한 행동, 목표의 방황, 안정성 부족, 실현 어려움', desc: 'Pentacles의 Knight는 목표를 향한 실용적이고 목표 지향적인 노력을 상징하며, 안정된 진취성과 실현 가능성을 나타냅니다. 이 카드는 실용적이고 현실적인 방식으로 목표에 도달하기 위한 노력을 장려합니다. 역방향에서는 무책임한 행동, 목표의 방황, 안정성 부족, 실현 어려움이 나타날 수 있습니다.', love: '안정된 관계와 헌신적인 노력, 실용적인 애정 표현', money: '실현 가능성 있는 재무 계획, 안정된 경제적 노력', health: '목표 지향적인 건강 관리, 실현 가능한 헬스 및 웰빙 목표', career: '안정된 진취성과 목표 지향적 노력을 통한 직업 성공' },
+        'Queen': { name: 'Pentacles Queen', keyword: '실용적인 지혜, 토대있는 안정성, 땅에 닿은 실천력, 부드러운 통제', revKeyword: '현실 감각 상실, 과도한 통제 또는 방황, 실용성 상실, 불안정성', desc: 'Pentacles의 Queen은 실용적인 지혜와 토대있는 안정성을 상징하며, 땅에 닿은 실천력과 부드러운 통제를 나타냅니다. 이 카드는 현실적이며 안정된 방향으로 나아가는 데 필요한 능력을 지니고 있습니다. 역방향에서는 현실 감각의 상실, 과도한 통제 또는 방황, 실용성의 상실, 불안정성이 나타날 수 있습니다.', love: '현실적이고 안정된 사랑의 표현, 상호 존중과 협력', money: '실용적인 재무 관리와 투자의 토대', health: '현실적인 건강 관리와 안정성, 실천적인 헬스케어', career: '현실적이고 안정된 진취성과 토대 있는 경력 발전' },
+        'King': { name: 'Pentacles King', keyword: '안정된 지배, 재능과 현실성, 땅에 닿은 통제, 부와 안정성', revKeyword: '통제력 상실, 현실적인 접근의 부재, 안정성 상실, 소극성', desc: 'Pentacles의 King은 안정된 지배, 재능과 현실성을 나타냅니다. 이 카드는 부와 안정성을 상징하며, 현실적이고 안정된 방향으로 일을 추진합니다. 역방향에서는 통제력의 상실, 현실적인 접근의 부재, 안정성 상실, 소극성이 나타날 수 있습니다.', love: '안정적이고 현실적인 사랑의 지배, 상호 존중과 책임', money: '재능을 활용한 안정된 재무 상태, 현실적인 투자', health: '안정된 건강 관리와 현실적인 접근, 실용적인 헬스케어', career: '안정된 리더십과 현실적인 결정, 경력에서의 성공' }
+      }
+    };
+
+    function getCardKey(suitId, tens, ones, court) {
+      if (court) return court;
+      return String(Number(`${tens}${ones}`));
+    }
+
+    function getCardInfo(suitId, tens, ones, court) {
+      const key = getCardKey(suitId, tens, ones, court);
+      const suitDb = TAROT_DB[suitId];
+      if (!suitDb) return null;
+      return suitDb[key] || null;
+    }
+
+    // ==============================
+    // 1. 데이터 정의
+    // ==============================
+    const SUITS = [
+      { id: 'major', name: '메이저', en: 'Major', emoji: '✨' },
+      { id: 'wands', name: '완드', en: 'Wand', emoji: '🪄' },
+      { id: 'cups', name: '컵', en: 'Cup', emoji: '🏆' },
+      { id: 'swords', name: '소드', en: 'Swords', emoji: '⚔️' },
+      { id: 'pentacles', name: '펜타클', en: 'Pentacles', emoji: '🪙' }
+    ];
+
+    const COURT_CARDS = ['Page', 'Knight', 'Queen', 'King'];
+
+    const DIRECTIONS = [
+      { id: 'upright', label: '정방향 ↑', shortLabel: '정방향', symbol: '↑' },
+      { id: 'reversed', label: '역방향 ↓', shortLabel: '역방향', symbol: '↓' }
+    ];
+
+    const SPREADS = [
+      {
+        id: 'one-card',
+        badge: '1장',
+        title: '카드 1장 (원카드)',
+        shortDesc: '하나의 질문에 하나의 카드를 뽑아 리딩',
+        desc: '하나의 질문에 하나의 카드를 뽑아 핵심 메시지와 조언을 확인합니다.',
+        layoutType: 'single',
+        slots: [
+          { num: 1, role: '핵심', meaning: '질문에 대한 하나의 핵심 카드 해석' }
+        ]
+      },
+      {
+        id: 'future-3',
+        badge: '3장',
+        title: '카드 3장 #나의미래',
+        shortDesc: '과거 · 현재 · 미래 흐름 확인',
+        desc: '과거 경험의 원인을 통해 현 상황을 확인하고 미래의 방향을 제시합니다.',
+        layoutType: 'row-123',
+        slots: [
+          { num: 1, role: '과거', meaning: '이전 경험이나 원인을 보여줍니다' },
+          { num: 2, role: '현재', meaning: '진행되고 있는 현 상황을 나타냅니다' },
+          { num: 3, role: '미래', meaning: '앞으로 나아가야 할 방향을 알려줍니다' }
+        ]
+      },
+      {
+        id: 'love-3',
+        badge: '3장',
+        title: '카드 3장 #연애운',
+        shortDesc: '나 · 상대 · 관계 파악',
+        desc: '나와 상대의 성격을 파악한 후 두 사람의 관계가 어떻게 될지 알아봅니다.',
+        layoutType: 'row-132',
+        slots: [
+          { num: 1, role: '나', meaning: '나의 성격' },
+          { num: 2, role: '상대', meaning: '상대 성격' },
+          { num: 3, role: '관계', meaning: '나와 상대의 성격을 토대로 관계가 잘 맞는지 알아봅니다' }
+        ]
+      },
+      {
+        id: 'choice-5',
+        badge: '5장',
+        title: '카드 5장 #양자택일',
+        shortDesc: 'A와 B 선택에 따른 결과 비교',
+        desc: '2가지 상황 중에 1가지를 선택하려고 할 때 각각의 과정과 결과를 알아봅니다.',
+        layoutType: 'fork-5',
+        slots: [
+          { num: 1, role: '현 문제', meaning: '현 문제에 대한 상황 및 조언' },
+          { num: 2, role: '선택 A', meaning: '양자 택일 중 A를 선택했을 때' },
+          { num: 3, role: '선택 B', meaning: '양자 택일 중 B를 선택했을 때' },
+          { num: 4, role: 'A의 결과', meaning: '선택 A의 결과' },
+          { num: 5, role: 'B의 결과', meaning: '선택 B의 결과' }
+        ]
+      },
+      {
+        id: 'love-5',
+        badge: '5장',
+        title: '카드 5장 #연애운',
+        shortDesc: '나와 상대의 성격 및 과거·현재·미래',
+        desc: '시간적으로 다른 각도에서 두 사람의 관계가 어떻게 될지 알아봅니다.',
+        layoutType: 'cross-5',
+        slots: [
+          { num: 1, role: '나', meaning: '나의 성격' },
+          { num: 2, role: '상대', meaning: '상대 성격' },
+          { num: 3, role: '과거', meaning: '나와 상대의 과거를 평가' },
+          { num: 4, role: '현재', meaning: '나와 상대의 현재를 평가' },
+          { num: 5, role: '미래', meaning: '나와 상대의 미래를 평가' }
+        ]
+      }
+    ];
+
+    // ==============================
+    // 2. 앱 상태 관리
+    // ==============================
+    let currentSpread = null;
+    let cardData = {};
+    let editingSlotNum = null;
+
+    let draftSuitId = 'major';
+    let draftDirection = 'upright';
+    let draftTens = 0;
+    let draftOnes = 0;
+    let draftCourt = null;
+
+    // ==============================
+    // 3. DOM 요소 참조
+    // ==============================
+    const screenIntro = document.getElementById('screen-intro');
+    const btnStartTarot = document.getElementById('btn-start-tarot');
+    const btnGoIntro = document.getElementById('btn-go-intro');
+
+    const screenSelectHeader = document.getElementById('screen-select-header');
+    const screenSelect = document.getElementById('screen-select');
+    const screenSpread = document.getElementById('screen-spread');
+    const spreadButtonsEl = document.getElementById('spread-buttons');
+
+    const btnBack = document.getElementById('btn-back');
+    const btnResetSpread = document.getElementById('btn-reset-spread');
+    const spreadTitleEl = document.getElementById('spread-title');
+    const spreadDescEl = document.getElementById('spread-desc');
+    const spreadBoardEl = document.getElementById('spread-board');
+    const spreadLegendEl = document.getElementById('spread-legend');
+    const progressBadgeEl = document.getElementById('progress-badge');
+    const completionStatusEl = document.getElementById('completion-status');
+    const btnAnalyze = document.getElementById('btn-analyze');
+    const analysisSection = document.getElementById('analysis-section');
+    const guidebookResultsEl = document.getElementById('guidebook-results');
+    const userQuestionInput = document.getElementById('user-question');
+    const btnAiReading = document.getElementById('btn-ai-reading');
+    const btnLocalReading = document.getElementById('btn-local-reading');
+    const btnToggleKeyPanel = document.getElementById('btn-toggle-key-panel');
+    const aiKeyPanel = document.getElementById('ai-key-panel');
+    const geminiApiKeyInput = document.getElementById('gemini-api-key-input');
+    const btnSaveApiKey = document.getElementById('btn-save-api-key');
+    const btnClearApiKey = document.getElementById('btn-clear-api-key');
+    const aiKeyStatusEl = document.getElementById('ai-key-status');
+    const aiLoadingEl = document.getElementById('ai-loading');
+    const aiErrorEl = document.getElementById('ai-error');
+    const aiErrorTitleEl = document.getElementById('ai-error-title');
+    const aiErrorDetailEl = document.getElementById('ai-error-detail');
+    const aiResultEl = document.getElementById('ai-result');
+    const aiResultBadgeEl = document.getElementById('ai-result-badge');
+    const aiResultEngineEl = document.getElementById('ai-result-engine');
+    const aiResultTextEl = document.getElementById('ai-result-text');
+
+    const STORAGE_KEY_GEMINI = 'life_graphy_gemini_api_key';
+
+    // 인트로 <-> 스프레드 선택 전환
+    function enterSpreadMenu() {
+      screenIntro.classList.add('hidden');
+      screenSelectHeader.classList.remove('hidden');
+      screenSelect.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goBackToIntro() {
+      currentSpread = null;
+      screenSpread.classList.add('hidden');
+      screenSpread.classList.remove('flex');
+      screenSelectHeader.classList.add('hidden');
+      screenSelect.classList.add('hidden');
+      screenIntro.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getStoredApiKey() {
+      try {
+        return (localStorage.getItem(STORAGE_KEY_GEMINI) || '').trim();
+      } catch (_) {
+        return '';
+      }
+    }
+
+    function syncApiKeyUI() {
+      const savedKey = getStoredApiKey();
+      if (geminiApiKeyInput) {
+        geminiApiKeyInput.value = savedKey;
+      }
+      if (aiKeyStatusEl) {
+        if (savedKey) {
+          aiKeyStatusEl.textContent = `API 키: 저장됨 (${savedKey.slice(0, 6)}...)`;
+          aiKeyStatusEl.className = 'text-[11px] px-2.5 py-1 rounded-full border border-emerald-400/40 bg-emerald-500/15 text-emerald-200';
+        } else {
+          aiKeyStatusEl.textContent = 'API 키: 자동/로컬 백업';
+          aiKeyStatusEl.className = 'text-[11px] px-2.5 py-1 rounded-full border border-amber-400/25 bg-amber-400/10 text-amber-200/85';
+        }
+      }
+    }
+
+    function showAiError(title, detail) {
+      aiErrorTitleEl.textContent = title;
+      aiErrorDetailEl.textContent = detail;
+      aiErrorEl.classList.remove('hidden');
+    }
+
+    function buildLocalNaturalReading(filledSlots, userQuestion) {
+      const intro = userQuestion
+        ? `"${userQuestion}"이라는 마음으로 ${currentSpread.title}을 펼치셨군요.`
+        : `${currentSpread.title}의 흐름을 가이드북 원문 기준으로 차근차근 풀어드릴게요.`;
+
+      const slotLines = filledSlots.map(slot => {
+        const entry = cardData[slot.num];
+        const suit = SUITS.find(s => s.id === entry.suitId);
+        const info = getCardInfo(entry.suitId, entry.tens, entry.ones, entry.court);
+        const isReversed = entry.direction === 'reversed';
+        const dirWord = isReversed ? '역방향' : '정방향';
+        const displayVal = entry.court ? entry.court : `${entry.tens}${entry.ones}`;
+
+        if (!info) {
+          return `• ${slot.num}번(${slot.role}) 자리에는 ${suit.name} ${displayVal} ${dirWord} 카드가 자리했습니다. 가이드북 78장 범위를 벗어난 번호라 직관적인 느낌으로 함께 살펴보세요.`;
+        }
+
+        const kw = isReversed ? info.revKeyword : info.keyword;
+        const nuance = isReversed
+          ? `뒤집혀 나온 만큼 지금은 곧바로 드러나기보다 속도 조절이나 내면 점검, 오해 해소가 필요한 시점이에요.`
+          : `흐름이 자연스럽게 이어지고 있으니 카드가 전하는 에너지를 믿고 한 걸음 내디뎌 보세요.`;
+
+        return `• ${slot.num}번(${slot.role} · ${slot.meaning}): ${info.name} ${dirWord}이 나왔어요. 핵심은 "${kw}"입니다. ${nuance}`;
+      });
+
+      const reversedCount = filledSlots.filter(s => cardData[s.num]?.direction === 'reversed').length;
+      const summary = reversedCount === 0
+        ? `전체적으로 정방향 에너지가 선명해 의도와 행동이 비교적 일치하는 편입니다.`
+        : reversedCount === filledSlots.length
+          ? `뽑힌 카드들이 모두 역방향인 만큼 외부 결과보다 내면의 속도·조건·타이밍을 먼저 재정비하는 것이 좋아요.`
+          : `정방향과 역방향이 함께 섞여 있어, 잘 풀리는 영역은 살리되 역방향 자리의 주의점만 짚고 가면 충분합니다.`;
+
+      const adviceSlot = filledSlots[filledSlots.length - 1];
+      const adviceEntry = cardData[adviceSlot.num];
+      const adviceInfo = getCardInfo(adviceEntry.suitId, adviceEntry.tens, adviceEntry.ones, adviceEntry.court);
+      const adviceText = adviceInfo
+        ? `마지막으로 ${adviceSlot.num}번(${adviceSlot.role}) 자리의 조언을 기억해 보세요. 사랑 면에서는 "${adviceInfo.love}", 현실·커리어 면에서는 "${adviceInfo.career}" 쪽에 마음을 두시면 좋습니다.`
+        : `서두르기보다 오늘 할 수 있는 작은 선택부터 차분히 이어가 보세요.`;
+
+      return [intro, '', ...slotLines, '', summary, adviceText].join('\n');
+    }
+
+    function renderLocalReading() {
+      if (!currentSpread) return;
+      const filledSlots = currentSpread.slots.filter(s => Boolean(cardData[s.num]));
+      if (filledSlots.length === 0) return;
+
+      const userQuestion = userQuestionInput.value.trim();
+      aiErrorEl.classList.add('hidden');
+      aiLoadingEl.classList.add('hidden');
+      aiResultBadgeEl.textContent = '🕯️ LOCAL TAROT SYNTHESIS';
+      aiResultEngineEl.textContent = '로컬 자연어 풀이 (오프라인/백업)';
+      aiResultTextEl.textContent = buildLocalNaturalReading(filledSlots, userQuestion);
+      aiResultEl.classList.remove('hidden');
+    }
+
+    const cardModal = document.getElementById('card-modal');
+    const modalClose = document.getElementById('modal-close');
+    const modalTitle = document.getElementById('modal-title');
+    const modalSubtitle = document.getElementById('modal-subtitle');
+    const previewEmoji = document.getElementById('preview-emoji');
+    const previewSuit = document.getElementById('preview-suit');
+    const previewDirectionBadge = document.getElementById('preview-direction-badge');
+    const previewCardName = document.getElementById('preview-card-name');
+    const previewNumber = document.getElementById('preview-number');
+    const previewNumberPlain = document.getElementById('preview-number-plain');
+    const suitButtonsEl = document.getElementById('suit-buttons');
+    const directionButtonsEl = document.getElementById('direction-buttons');
+    const tensButtonsEl = document.getElementById('tens-buttons');
+    const courtButtonsEl = document.getElementById('court-buttons');
+    const onesSectionEl = document.getElementById('ones-section');
+    const onesHintEl = document.getElementById('ones-hint');
+    const onesButtonsEl = document.getElementById('ones-buttons');
+    const btnClearCard = document.getElementById('btn-clear-card');
+    const btnCancelCard = document.getElementById('btn-cancel-card');
+    const btnSaveCard = document.getElementById('btn-save-card');
+
+    // ==============================
+    // 4. 스프레드 선택 버튼 생성
+    // ==============================
+    function renderSpreadMenu() {
+      spreadButtonsEl.innerHTML = SPREADS.map((spread, idx) => `
+        <button
+          type="button"
+          data-spread-id="${spread.id}"
+          class="tarot-frame rounded-2xl p-6 text-left flex flex-col justify-between min-h-[168px] cursor-pointer group ${idx === 4 ? 'sm:col-span-2 lg:col-span-1' : ''}"
+        >
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs px-2.5 py-1 rounded-full border border-amber-400/35 bg-amber-400/10 text-amber-200 font-medium">
+                ${spread.badge}
+              </span>
+              <span class="text-amber-300/60 group-hover:text-amber-200 transition text-sm">✦</span>
+            </div>
+            <h2 class="font-serif-kr text-xl font-bold text-amber-100 group-hover:text-gold-gradient mb-2">
+              ${spread.title}
+            </h2>
+            <p class="text-sm text-stone-300/90 leading-relaxed">
+              ${spread.shortDesc}
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-amber-400/15 flex items-center justify-between text-xs text-amber-300/80">
+            <span>스프레드 펼치기</span>
+            <span class="group-hover:translate-x-1 transition-transform">→</span>
+          </div>
+        </button>
+      `).join('');
+
+      spreadButtonsEl.querySelectorAll('button[data-spread-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-spread-id');
+          selectSpread(id);
+        });
+      });
+    }
+
+    // ==============================
+    // 5. 스프레드 선택 및 화면 전환
+    // ==============================
+    function selectSpread(spreadId) {
+      currentSpread = SPREADS.find(s => s.id === spreadId);
+      if (!currentSpread) return;
+
+      cardData = {};
+      analysisSection.classList.add('hidden');
+      aiResultEl.classList.add('hidden');
+      aiErrorEl.classList.add('hidden');
+      aiLoadingEl.classList.add('hidden');
+      userQuestionInput.value = '';
+
+      screenIntro.classList.add('hidden');
+      screenSelectHeader.classList.add('hidden');
+      screenSelect.classList.add('hidden');
+      screenSpread.classList.remove('hidden');
+      screenSpread.classList.add('flex', 'fade-in');
+
+      spreadTitleEl.textContent = currentSpread.title;
+      spreadDescEl.textContent = currentSpread.desc;
+
+      renderSpreadBoard();
+      renderLegend();
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetCurrentSpread() {
+      if (!currentSpread) return;
+      cardData = {};
+      analysisSection.classList.add('hidden');
+      aiResultEl.classList.add('hidden');
+      aiErrorEl.classList.add('hidden');
+      aiLoadingEl.classList.add('hidden');
+      userQuestionInput.value = '';
+      renderSpreadBoard();
+      renderLegend();
+      updateProgress();
+    }
+
+    function goBackToMenu() {
+      currentSpread = null;
+      analysisSection.classList.add('hidden');
+      screenSpread.classList.add('hidden');
+      screenSpread.classList.remove('flex');
+      screenSelectHeader.classList.remove('hidden');
+      screenSelect.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function createCardSlotHTML(slotNum, extraClasses = '') {
+      const slot = currentSpread.slots.find(s => s.num === slotNum);
+      const entry = cardData[slotNum];
+
+      if (entry) {
+        const suit = SUITS.find(s => s.id === entry.suitId);
+        const isReversed = entry.direction === 'reversed';
+        const displayValue = entry.court ? entry.court : `${entry.tens}${entry.ones}`;
+        const dirBadgeClass = isReversed
+          ? 'border-rose-400/50 bg-rose-500/20 text-rose-200'
+          : 'border-emerald-400/40 bg-emerald-500/15 text-emerald-200';
+        const dirText = isReversed ? '역방향 ↓' : '정방향 ↑';
+
+        return `
+          <button
+            type="button"
+            data-slot="${slot.num}"
+            class="tarot-frame tarot-card-filled rounded-2xl w-full max-w-[136px] aspect-[2/3] p-2 sm:p-2.5 flex flex-col items-center justify-between text-center cursor-pointer ${extraClasses}"
+          >
+            <span class="text-[10px] sm:text-xs font-semibold text-amber-300/90 tracking-wider leading-tight">
+              ${slot.num} · ${slot.role}
+            </span>
+            <div class="flex flex-col items-center gap-0.5 sm:gap-1 my-auto">
+              <span class="text-2xl sm:text-3xl drop-shadow transition-transform duration-300 ${isReversed ? 'rotate-180' : ''}">${suit.emoji}</span>
+              <span class="font-serif-kr text-[11px] sm:text-xs font-bold text-amber-100">${suit.name}</span>
+              <span class="text-xs sm:text-base font-bold text-gold-gradient tracking-wider">${displayValue}</span>
+            </div>
+            <span class="text-[9px] sm:text-[10px] px-1.5 py-0.5 rounded-full border ${dirBadgeClass} font-medium leading-none">
+              ${dirText}
+            </span>
+          </button>
+        `;
+      }
+
+      return `
+        <button
+          type="button"
+          data-slot="${slot.num}"
+          class="tarot-frame card-back-pattern rounded-2xl w-full max-w-[136px] aspect-[2/3] p-2 sm:p-3 flex flex-col items-center justify-between text-center cursor-pointer ${extraClasses}"
+        >
+          <span class="text-[10px] sm:text-xs text-amber-300/75 font-medium">
+            ${slot.role}
+          </span>
+          <div class="flex flex-col items-center gap-1 my-auto">
+            <span class="font-serif-kr text-2xl sm:text-4xl font-bold text-gold-gradient">${slot.num}</span>
+            <span class="text-[10px] sm:text-xs text-stone-400">터치하여 입력</span>
+          </div>
+          <span class="text-amber-300/40 text-xs">✧</span>
+        </button>
+      `;
+    }
+
+    function renderSpreadBoard() {
+      let html = '';
+
+      if (currentSpread.layoutType === 'single') {
+        html = `
+          <div class="flex justify-center w-full">
+            ${createCardSlotHTML(1, 'max-w-[160px] sm:max-w-[180px]')}
+          </div>
+        `;
+      } else if (currentSpread.layoutType === 'row-123') {
+        html = `
+          <div class="grid grid-cols-3 gap-3 sm:gap-7 justify-items-center w-full max-w-lg">
+            ${createCardSlotHTML(1)}
+            ${createCardSlotHTML(2)}
+            ${createCardSlotHTML(3)}
+          </div>
+        `;
+      } else if (currentSpread.layoutType === 'row-132') {
+        html = `
+          <div class="grid grid-cols-3 gap-3 sm:gap-7 justify-items-center w-full max-w-lg">
+            ${createCardSlotHTML(1)}
+            ${createCardSlotHTML(3)}
+            ${createCardSlotHTML(2)}
+          </div>
+        `;
+      } else if (currentSpread.layoutType === 'fork-5') {
+        html = `
+          <div class="choice-spread-grid w-full">
+            <div class="col-start-3 row-start-1 flex justify-center w-full">
+              ${createCardSlotHTML(1)}
+            </div>
+            <div class="col-start-2 row-start-2 flex justify-center w-full -mt-2 sm:-mt-4">
+              ${createCardSlotHTML(2)}
+            </div>
+            <div class="col-start-4 row-start-2 flex justify-center w-full -mt-2 sm:-mt-4">
+              ${createCardSlotHTML(3)}
+            </div>
+            <div class="col-start-1 row-start-3 flex justify-center w-full -mt-2 sm:-mt-4">
+              ${createCardSlotHTML(4)}
+            </div>
+            <div class="col-start-5 row-start-3 flex justify-center w-full -mt-2 sm:-mt-4">
+              ${createCardSlotHTML(5)}
+            </div>
+          </div>
+        `;
+      } else if (currentSpread.layoutType === 'cross-5') {
+        html = `
+          <div class="love5-spread-grid w-full">
+            <div class="col-start-2 row-start-1 flex justify-center w-full">
+              ${createCardSlotHTML(2)}
+            </div>
+            <div class="col-start-1 row-start-2 flex justify-center w-full">
+              ${createCardSlotHTML(1)}
+            </div>
+            <div class="col-start-2 row-start-2 flex justify-center w-full">
+              ${createCardSlotHTML(3)}
+            </div>
+            <div class="col-start-3 row-start-2 flex justify-center w-full">
+              ${createCardSlotHTML(5)}
+            </div>
+            <div class="col-start-2 row-start-3 flex justify-center w-full">
+              ${createCardSlotHTML(4)}
+            </div>
+          </div>
+        `;
+      }
+
+      spreadBoardEl.innerHTML = html;
+
+      spreadBoardEl.querySelectorAll('button[data-slot]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const slotNum = Number(btn.getAttribute('data-slot'));
+          openCardModal(slotNum);
+        });
+      });
+    }
+
+    function renderLegend() {
+      spreadLegendEl.innerHTML = currentSpread.slots.map(slot => {
+        const entry = cardData[slot.num];
+        let statusText = `<span class="text-stone-500">미입력</span>`;
+        if (entry) {
+          const suit = SUITS.find(s => s.id === entry.suitId);
+          const displayValue = entry.court ? entry.court : `${entry.tens}${entry.ones}`;
+          const isReversed = entry.direction === 'reversed';
+          const dirTag = isReversed
+            ? `<span class="text-rose-300 ml-1">[역↓]</span>`
+            : `<span class="text-emerald-300 ml-1">[정↑]</span>`;
+          statusText = `<span class="text-amber-300 font-semibold">${suit.emoji} ${suit.name} ${displayValue}</span>${dirTag}`;
+        }
+
+        return `
+          <li class="flex items-start justify-between gap-3 rounded-xl bg-[#110d1e]/70 border border-amber-400/15 px-3.5 py-2.5">
+            <div>
+              <span class="font-semibold text-amber-200">${slot.num}번(${slot.role})</span>
+              <span class="text-stone-400"> : ${slot.meaning}</span>
+            </div>
+            <div class="shrink-0 text-xs mt-0.5">${statusText}</div>
+          </li>
+        `;
+      }).join('');
+    }
+
+    function updateProgress() {
+      const total = currentSpread.slots.length;
+      const filled = currentSpread.slots.filter(s => Boolean(cardData[s.num])).length;
+      progressBadgeEl.textContent = `${filled} / ${total} 입력됨`;
+
+      if (filled === 0) {
+        completionStatusEl.innerHTML = `<span>✧</span><span>카드를 1장 이상 입력하면 분석할 수 있습니다.</span>`;
+        btnAnalyze.disabled = true;
+        btnAnalyze.className = 'w-full sm:w-auto px-6 py-3 rounded-xl text-sm font-bold border border-amber-400/25 bg-amber-400/10 text-amber-200/40 cursor-not-allowed transition';
+      } else if (filled < total) {
+        completionStatusEl.innerHTML = `<span class="text-amber-300">✦</span><span class="text-amber-100">현재 ${filled}장 입력됨 (모두 입력하는 것을 권장합니다)</span>`;
+        btnAnalyze.disabled = false;
+        btnAnalyze.className = 'w-full sm:w-auto px-6 py-3 rounded-xl text-sm font-bold bg-gradient-to-r from-amber-500 to-yellow-400 text-[#140e24] hover:brightness-110 shadow-[0_0_20px_rgba(212,175,55,0.3)] cursor-pointer transition';
+      } else {
+        completionStatusEl.innerHTML = `<span class="text-amber-300">✦</span><span class="text-amber-100 font-medium">모든 카드(${total}장)가 입력되었습니다! 분석해 보세요.</span>`;
+        btnAnalyze.disabled = false;
+        btnAnalyze.className = 'w-full sm:w-auto px-6 py-3 rounded-xl text-sm font-bold bg-gradient-to-r from-amber-500 to-yellow-400 text-[#140e24] hover:brightness-110 shadow-[0_0_22px_rgba(212,175,55,0.4)] cursor-pointer transition';
+      }
+    }
+
+    // ==============================
+    // 5-1. 가이드북 원문 분석 & 제미나이 AI 리딩
+    // ==============================
+    function renderAnalysis() {
+      if (!currentSpread) return;
+      const filledSlots = currentSpread.slots.filter(s => Boolean(cardData[s.num]));
+      if (filledSlots.length === 0) return;
+
+      guidebookResultsEl.innerHTML = filledSlots.map(slot => {
+        const entry = cardData[slot.num];
+        const suit = SUITS.find(s => s.id === entry.suitId);
+        const info = getCardInfo(entry.suitId, entry.tens, entry.ones, entry.court);
+        const isReversed = entry.direction === 'reversed';
+        const displayValue = entry.court ? entry.court : `${entry.tens}${entry.ones}`;
+        const dirBadge = isReversed
+          ? `<span class="text-xs px-2.5 py-1 rounded-full border border-rose-400/50 bg-rose-500/20 text-rose-200 font-semibold">역방향 ↓</span>`
+          : `<span class="text-xs px-2.5 py-1 rounded-full border border-emerald-400/40 bg-emerald-500/15 text-emerald-200 font-semibold">정방향 ↑</span>`;
+
+        if (!info) {
+          return `
+            <div class="rounded-2xl border border-amber-400/25 bg-[#151026]/85 p-5">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="font-serif-kr text-lg font-bold text-amber-100">
+                  ${slot.num}번(${slot.role}) · ${suit.emoji} ${suit.name} ${displayValue}
+                </div>
+                ${dirBadge}
+              </div>
+              <p class="text-sm text-stone-400">
+                해당 번호의 카드가 가이드북 78장 범위에 없습니다. (메이저: 0~21 / 마이너: 1~10, Page, Knight, Queen, King)
+              </p>
+            </div>
+          `;
+        }
+
+        const primaryLabel = isReversed ? '역방향 키워드' : '정방향 키워드';
+        const primaryKeyword = isReversed ? info.revKeyword : info.keyword;
+        const primaryClass = isReversed
+          ? 'border-rose-400/35 bg-rose-500/10 text-rose-100'
+          : 'border-emerald-400/35 bg-emerald-500/10 text-emerald-100';
+
+        const subLabel = isReversed ? '참고 · 정방향 키워드' : '참고 · 역방향 키워드';
+        const subKeyword = isReversed ? info.keyword : info.revKeyword;
+
+        return `
+          <article class="rounded-2xl border border-amber-400/30 bg-[#151026]/90 p-5 sm:p-6 shadow-lg">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-amber-400/15">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl border border-amber-400/35 bg-[#1d1634] flex items-center justify-center text-2xl shrink-0 ${isReversed ? 'rotate-180' : ''}">
+                  ${suit.emoji}
+                </div>
+                <div>
+                  <div class="text-xs text-amber-300/85 font-medium">${slot.num}번 · ${slot.role} (${slot.meaning})</div>
+                  <h5 class="font-serif-kr text-xl font-bold text-gold-gradient">${info.name}</h5>
+                </div>
+              </div>
+              <div class="self-start sm:self-center">${dirBadge}</div>
+            </div>
+
+            <div class="rounded-xl border ${primaryClass} px-4 py-3 mb-3">
+              <div class="text-[11px] font-semibold opacity-80 mb-0.5">${primaryLabel}</div>
+              <div class="text-sm sm:text-base font-medium">${primaryKeyword}</div>
+            </div>
+
+            <div class="text-xs text-stone-400 mb-4 px-1">
+              <span class="font-medium text-stone-300">${subLabel}:</span> ${subKeyword}
+            </div>
+
+            <p class="text-sm text-stone-200 leading-relaxed mb-4">${info.desc}</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <div class="rounded-xl bg-[#100c1d]/80 border border-amber-400/15 p-3">
+                <div class="text-rose-300 font-semibold mb-1">♥ 사랑</div>
+                <div class="text-stone-300 leading-relaxed">${info.love}</div>
+              </div>
+              <div class="rounded-xl bg-[#100c1d]/80 border border-amber-400/15 p-3">
+                <div class="text-amber-300 font-semibold mb-1">🪙 금전</div>
+                <div class="text-stone-300 leading-relaxed">${info.money}</div>
+              </div>
+              <div class="rounded-xl bg-[#100c1d]/80 border border-amber-400/15 p-3">
+                <div class="text-emerald-300 font-semibold mb-1">🌿 건강</div>
+                <div class="text-stone-300 leading-relaxed">${info.health}</div>
+              </div>
+              <div class="rounded-xl bg-[#100c1d]/80 border border-amber-400/15 p-3">
+                <div class="text-sky-300 font-semibold mb-1">💼 커리어</div>
+                <div class="text-stone-300 leading-relaxed">${info.career}</div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      analysisSection.classList.remove('hidden');
+      analysisSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    async function callGeminiWithBackoff(url, payload, maxRetries = 2) {
+      let delay = 800;
+      let lastError = null;
+
+      for (let i = 0; i < maxRetries; i++) {
+        try {
+          const response = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            let errBody = '';
+            try {
+              const errJson = await response.json();
+              errBody = errJson?.error?.message || '';
+            } catch (_) {
+              errBody = await response.text().catch(() => '');
+            }
+            const statusErr = new Error(errBody || `HTTP ${response.status} 응답 오류`);
+            statusErr.status = response.status;
+            if ([400, 401, 403, 404].includes(response.status)) {
+              throw statusErr;
+            }
+            throw statusErr;
+          }
+
+          return await response.json();
+        } catch (err) {
+          lastError = err;
+          if (err && [400, 401, 403, 404].includes(err.status)) {
+            throw err;
+          }
+          if (i === maxRetries - 1) throw err;
+          await new Promise(resolve => setTimeout(resolve, delay));
+          delay *= 2;
+        }
+      }
+      throw lastError || new Error('알 수 없는 네트워크 오류');
+    }
+
+    async function generateAIReading() {
+      if (!currentSpread) return;
+      const filledSlots = currentSpread.slots.filter(s => Boolean(cardData[s.num]));
+      if (filledSlots.length === 0) return;
+
+      const userQuestion = userQuestionInput.value.trim();
+
+      const cardsSummaryText = filledSlots.map(slot => {
+        const entry = cardData[slot.num];
+        const info = getCardInfo(entry.suitId, entry.tens, entry.ones, entry.court);
+        const dirText = entry.direction === 'reversed' ? '역방향' : '정방향';
+        const suit = SUITS.find(s => s.id === entry.suitId);
+        const displayVal = entry.court ? entry.court : `${entry.tens}${entry.ones}`;
+
+        if (!info) {
+          return `- ${slot.num}번(${slot.role}): ${suit.name} ${displayVal} [${dirText}]`;
+        }
+        const activeKw = entry.direction === 'reversed' ? info.revKeyword : info.keyword;
+        return `- ${slot.num}번(${slot.role}, 의미: ${slot.meaning}): ${info.name} [${dirText}]
+  * 해당 방향 핵심 키워드: ${activeKw}
+  * 가이드북 설명: ${info.desc}`;
+      }).join('\n');
+
+      const systemPrompt = `당신은 따뜻하고 통찰력 있는 전문 타로 마스터입니다.
+사용자가 뽑은 카드들과 '라이프 그래피 타로 가이드북' 원문 내용을 바탕으로, 각 카드의 정방향/역방향 뉘앙스와 스프레드 위치의 흐름을 자연스럽게 엮어 말로 풀어주듯 종합 리딩을 작성해 주세요.
+- 너무 딱딱한 나열식이 아니라, 친근하고 신비로운 타로 마스터가 옆에서 이야기해 주듯 자연스러운 문장으로 작성하세요.
+- 역방향 카드는 주의점·억눌림·해소·전환의 뉘앙스를 잘 살려 해석하세요.
+- 마지막에 짧은 핵심 조언 한 마디로 따뜻하게 마무리해 주세요.
+- 마크다운 기호(##, ** 등)는 과하게 쓰지 말고 가독성 좋게 문단을 나누어 한국어로 답변해 주세요.`;
+
+      const userQuery = `[스프레드 종류] ${currentSpread.title}
+[질문/고민] ${userQuestion ? userQuestion : '별도 질문 없음 (전반적인 흐름 리딩)'}
+
+[뽑힌 카드 및 가이드북 원문]
+${cardsSummaryText}
+
+위 카드들의 정/역방향과 앞뒤 흐름을 엮어서 자연스럽게 리딩해 주세요.`;
+
+      aiLoadingEl.classList.remove('hidden');
+      aiErrorEl.classList.add('hidden');
+      aiResultEl.classList.add('hidden');
+      btnAiReading.disabled = true;
+      btnAiReading.classList.add('opacity-60', 'cursor-not-allowed');
+
+      try {
+        const apiKey = getStoredApiKey();
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+        const payload = {
+          contents: [{ parts: [{ text: userQuery }] }],
+          tools: ['GEMINI_API'],
+          systemInstruction: {
+            parts: [{ text: systemPrompt }]
+          }
+        };
+
+        const result = await callGeminiWithBackoff(apiUrl, payload);
+        const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+        if (!text) {
+          throw new Error('모델 응답에서 리딩 텍스트를 찾지 못했습니다.');
+        }
+
+        aiResultBadgeEl.textContent = '✦ TAROT MASTER READING';
+        aiResultEngineEl.textContent = 'Gemini 3 Flash';
+        aiResultTextEl.textContent = text;
+        aiResultEl.classList.remove('hidden');
+      } catch (err) {
+        const rawMsg = err?.message || '네트워크 또는 CORS 오류';
+        const isAuthOrKey = [400, 401, 403].includes(err?.status) || /API key|permission|unauthenticated/i.test(rawMsg);
+        const friendlyTitle = isAuthOrKey
+          ? 'Gemini API 키 확인이 필요해 로컬 자연어 풀이로 전환했어요.'
+          : 'Gemini API 호출에 실패해 로컬 자연어 풀이로 전환했어요.';
+        const friendlyDetail = `사유: ${rawMsg} · 상단의 [🔑 API 키 설정]에 키를 저장하거나 아래 로컬 풀이를 계속 확인하실 수 있습니다.`;
+
+        showAiError(friendlyTitle, friendlyDetail);
+        renderLocalReading();
+      } finally {
+        aiLoadingEl.classList.add('hidden');
+        btnAiReading.disabled = false;
+        btnAiReading.classList.remove('opacity-60', 'cursor-not-allowed');
+      }
+    }
+
+    // ==============================
+    // 6. 카드 입력 모달 로직
+    // ==============================
+    function openCardModal(slotNum) {
+      editingSlotNum = slotNum;
+      const slot = currentSpread.slots.find(s => s.num === slotNum);
+      const existing = cardData[slotNum];
+
+      if (existing) {
+        draftSuitId = existing.suitId;
+        draftDirection = existing.direction || 'upright';
+        draftTens = existing.tens ?? 0;
+        draftOnes = existing.ones ?? 0;
+        draftCourt = existing.court || null;
+      } else {
+        draftSuitId = 'major';
+        draftDirection = 'upright';
+        draftTens = 0;
+        draftOnes = 0;
+        draftCourt = null;
+      }
+
+      modalTitle.textContent = `${slot.num}번 카드 · ${slot.role}`;
+      modalSubtitle.textContent = slot.meaning;
+
+      renderModalControls();
+      updateModalPreview();
+
+      cardModal.classList.remove('hidden');
+      cardModal.classList.add('flex');
+    }
+
+    function closeCardModal() {
+      cardModal.classList.add('hidden');
+      cardModal.classList.remove('flex');
+      editingSlotNum = null;
+    }
+
+    function renderModalControls() {
+      suitButtonsEl.innerHTML = SUITS.map(suit => `
+        <button
+          type="button"
+          data-suit="${suit.id}"
+          class="choice-btn rounded-xl px-3 py-3 flex items-center justify-center gap-2 text-sm cursor-pointer ${draftSuitId === suit.id ? 'active' : ''}"
+        >
+          <span class="text-lg">${suit.emoji}</span>
+          <span>${suit.name}</span>
+        </button>
+      `).join('');
+
+      suitButtonsEl.querySelectorAll('button[data-suit]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          draftSuitId = btn.getAttribute('data-suit');
+          renderModalControls();
+          updateModalPreview();
+        });
+      });
+
+      directionButtonsEl.innerHTML = DIRECTIONS.map(dir => {
+        const isActive = draftDirection === dir.id;
+        let activeStyle = '';
+        if (isActive && dir.id === 'reversed') {
+          activeStyle = 'border-rose-400 bg-rose-500/20 text-rose-100 shadow-[0_0_12px_rgba(244,63,94,0.3)] font-bold';
+        } else if (isActive && dir.id === 'upright') {
+          activeStyle = 'border-emerald-400 bg-emerald-500/20 text-emerald-100 shadow-[0_0_12px_rgba(16,185,129,0.28)] font-bold';
+        }
+        return `
+          <button
+            type="button"
+            data-direction="${dir.id}"
+            class="choice-btn rounded-xl py-2.5 px-3 text-sm cursor-pointer ${activeStyle}"
+          >
+            ${dir.label}
+          </button>
+        `;
+      }).join('');
+
+      directionButtonsEl.querySelectorAll('button[data-direction]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          draftDirection = btn.getAttribute('data-direction');
+          renderModalControls();
+          updateModalPreview();
+        });
+      });
+
+      tensButtonsEl.innerHTML = [0, 1, 2].map(num => `
+        <button
+          type="button"
+          data-tens="${num}"
+          class="choice-btn rounded-xl py-2.5 text-base font-medium cursor-pointer ${!draftCourt && draftTens === num ? 'active' : ''}"
+        >
+          ${num}
+        </button>
+      `).join('');
+
+      tensButtonsEl.querySelectorAll('button[data-tens]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          draftCourt = null;
+          draftTens = Number(btn.getAttribute('data-tens'));
+          renderModalControls();
+          updateModalPreview();
+        });
+      });
+
+      courtButtonsEl.innerHTML = COURT_CARDS.map(court => `
+        <button
+          type="button"
+          data-court="${court}"
+          class="choice-btn rounded-xl py-2.5 text-xs sm:text-sm font-medium cursor-pointer ${draftCourt === court ? 'active' : ''}"
+        >
+          ${court}
+        </button>
+      `).join('');
+
+      courtButtonsEl.querySelectorAll('button[data-court]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          draftCourt = btn.getAttribute('data-court');
+          renderModalControls();
+          updateModalPreview();
+        });
+      });
+
+      if (draftCourt) {
+        onesSectionEl.classList.add('opacity-40', 'pointer-events-none');
+        onesHintEl.textContent = '코트 카드 선택됨 (일의 자리 사용 안 함)';
+      } else {
+        onesSectionEl.classList.remove('opacity-40', 'pointer-events-none');
+        onesHintEl.textContent = '0 ~ 9 선택';
+      }
+
+      onesButtonsEl.innerHTML = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(num => `
+        <button
+          type="button"
+          data-ones="${num}"
+          class="choice-btn rounded-xl py-2.5 text-base font-medium cursor-pointer ${!draftCourt && draftOnes === num ? 'active' : ''}"
+        >
+          ${num}
+        </button>
+      `).join('');
+
+      onesButtonsEl.querySelectorAll('button[data-ones]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (draftCourt) return;
+          draftOnes = Number(btn.getAttribute('data-ones'));
+          renderModalControls();
+          updateModalPreview();
+        });
+      });
+    }
+
+    function updateModalPreview() {
+      const suit = SUITS.find(s => s.id === draftSuitId);
+      const isReversed = draftDirection === 'reversed';
+
+      previewEmoji.textContent = suit.emoji;
+      if (isReversed) {
+        previewEmoji.classList.add('rotate-180');
+        previewDirectionBadge.textContent = '역방향 ↓';
+        previewDirectionBadge.className = 'text-[11px] px-2 py-0.5 rounded-full border border-rose-400/50 bg-rose-500/20 text-rose-200 font-medium';
+      } else {
+        previewEmoji.classList.remove('rotate-180');
+        previewDirectionBadge.textContent = '정방향 ↑';
+        previewDirectionBadge.className = 'text-[11px] px-2 py-0.5 rounded-full border border-emerald-400/40 bg-emerald-500/15 text-emerald-200 font-medium';
+      }
+
+      previewSuit.textContent = suit.name;
+
+      const info = getCardInfo(draftSuitId, draftTens, draftOnes, draftCourt);
+      if (draftCourt) {
+        previewNumber.textContent = draftCourt;
+        previewNumberPlain.textContent = '(코트 카드)';
+        previewCardName.textContent = info ? `${suit.name} · ${info.name}` : `${suit.name} ${draftCourt} (가이드북 외 카드)`;
+      } else {
+        const combinedStr = `${draftTens}${draftOnes}`;
+        const combinedNum = Number(combinedStr);
+        previewNumber.textContent = combinedStr;
+        previewNumberPlain.textContent = `(${combinedNum})`;
+        if (info) {
+          previewCardName.textContent = draftSuitId === 'major'
+            ? `메이저 ${combinedNum}. ${info.name}`
+            : info.name;
+        } else {
+          previewCardName.textContent = `${suit.name} ${combinedNum} (범위 밖)`;
+        }
+      }
+    }
+
+    function saveCard() {
+      if (editingSlotNum === null) return;
+      cardData[editingSlotNum] = {
+        suitId: draftSuitId,
+        direction: draftDirection,
+        tens: draftTens,
+        ones: draftOnes,
+        court: draftCourt
+      };
+      renderSpreadBoard();
+      renderLegend();
+      updateProgress();
+      closeCardModal();
+    }
+
+    function clearCard() {
+      if (editingSlotNum === null) return;
+      delete cardData[editingSlotNum];
+      renderSpreadBoard();
+      renderLegend();
+      updateProgress();
+      closeCardModal();
+    }
+
+    // ==============================
+    // 7. 이벤트 바인딩 및 초기화
+    // ==============================
+    btnStartTarot.addEventListener('click', enterSpreadMenu);
+    btnGoIntro.addEventListener('click', goBackToIntro);
+
+    btnBack.addEventListener('click', goBackToMenu);
+    btnResetSpread.addEventListener('click', resetCurrentSpread);
+    btnAnalyze.addEventListener('click', renderAnalysis);
+    btnAiReading.addEventListener('click', generateAIReading);
+    btnLocalReading.addEventListener('click', renderLocalReading);
+
+    btnToggleKeyPanel.addEventListener('click', () => {
+      aiKeyPanel.classList.toggle('hidden');
+    });
+
+    btnSaveApiKey.addEventListener('click', () => {
+      const keyVal = geminiApiKeyInput.value.trim();
+      try {
+        if (keyVal) {
+          localStorage.setItem(STORAGE_KEY_GEMINI, keyVal);
+        } else {
+          localStorage.removeItem(STORAGE_KEY_GEMINI);
+        }
+      } catch (_) {}
+      syncApiKeyUI();
+      aiKeyPanel.classList.add('hidden');
+    });
+
+    btnClearApiKey.addEventListener('click', () => {
+      try {
+        localStorage.removeItem(STORAGE_KEY_GEMINI);
+      } catch (_) {}
+      geminiApiKeyInput.value = '';
+      syncApiKeyUI();
+    });
+
+    modalClose.addEventListener('click', closeCardModal);
+    btnCancelCard.addEventListener('click', closeCardModal);
+    btnSaveCard.addEventListener('click', saveCard);
+    btnClearCard.addEventListener('click', clearCard);
+
+    cardModal.addEventListener('click', (e) => {
+      if (e.target === cardModal) {
+        closeCardModal();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !cardModal.classList.contains('hidden')) {
+        closeCardModal();
+      }
+    });
+
+    // 초기 실행
+    syncApiKeyUI();
+    renderSpreadMenu();
+  </script>
+</body>
+</html>
